@@ -24,36 +24,11 @@
       "socialLinks": []
     },
     {
-      "name": "Devraj Majhi",
-      "image": "/images/devraj.jpeg",
-      "description": "is an undergraduate student in Agricultural Systems Technology at South Dakota State University. He joined the Machine Vision and Optical Sensor (MVOS) Lab as a research assistant, supporting projects in AI-based sensing, robotics, and UGV/UAS development for precision agriculture. He assists with field data collection, CAD design, and 3D printing of custom parts using SolidWorks and Autodesk Fusion, and works with the MVOS research team on testing, presentations, and conference or journal publications.",
-      "group": "Undergraduate",
-      "socialLinks": []
-    },
-    {
       "name": "Dustin Seubert",
       "image": "/images/dustin.jpg",
       "description": "is an Undergraduate Research Assistant in the Machine Vision and Optical Sensors (MVOS) Laboratory within the Department of Agricultural and Biosystems Engineering at South Dakota State University in Brookings, South Dakota. He is a freshman majoring in Agricultural and Biosystems Engineering. His research interests include the design and development of agricultural systems that integrate machine vision and deep learning technologies to address critical challenges in modern agriculture. Under the mentorship of graduate students, he contributes to the design and construction of cost-effective robotic systems for precision agriculture applications.",
       "group": "Undergraduate",
       "socialLinks": []
-    },
-    {
-      "name": "Zain Ul Abideen Usmani",
-      "image": "/images/zain.png",
-      "description": "is currently a PhD candidate at the MVOS lab within the Department of Agricultural and Biosystems Engineering at South Dakota State University, Brookings, SD. He holds a bachelor's degree in software engineering from the University of Azad Jammu & Kashmir, Pakistan. He also earned a master's degree in systems engineering from the National University of Sciences & Technology, Pakistan. His research primarily focuses on the application of software development, Explainable AI (XAI), applied machine learning, and visual data processing techniques in the field of agricultural engineering. Mr. Usmani is dedicated to addressing challenges in agriculture through the development of innovative solutions aimed at enhancing efficiency and sustainability. He is particularly passionate about exploring how technologies, such as image recognition and visual analytics, can be effectively leveraged to improve agricultural practices and increase productivity.",
-      "group": "Graduate",
-      "socialLinks": [
-        { "name": "Google Scholar", "url": "https://scholar.google.com/citations?user=WQmvp5gAAAAJ&hl=en&oi=sra", "icon": "/images/google-scholar.png" }
-      ]
-    },
-    {
-      "name": "James Kemeshi",
-      "image": "/images/james.png",
-      "description": "(co-advised/co-chaired) is a Ph.D. candidate and Graduate Research Assistant primarily working at the Precision Agriculture and Automation Laboratory (PAAL) in the Department of Agricultural and Biosystems Engineering at South Dakota State University, Brookings, South Dakota. He earned his bachelor's degree in Agricultural Engineering from the Federal University of Technology Owerri, Nigeria. His research focuses on leveraging machine vision and deep learning technologies to address challenges in agriculture. To encourage adoption of ground robots by small-scale farmers, he develops cost-effective ground robotic systems for precision agriculture applications, including crop monitoring, targeted spraying, and other automation-driven solutions. James has been collaboratively working with the MVOS lab on multiple research projects.",
-      "group": "Graduate",
-      "socialLinks": [
-        { "name": "Google Scholar", "url": "https://scholar.google.com/citations?user=_tV6t-sAAAAJ&hl=en&oi=ao", "icon": "/images/google-scholar.png" }
-      ]
     },
     {
       "name": "Aastha Gautam",
@@ -67,6 +42,21 @@
     }
   ],
   "alumni": [
+    {
+      "name": "Zain Ul Abideen Usmani",
+      "image": "/images/zain.png",
+      "description": "Zain Ul Abideen Usmani graduated with his PhD in Agricultural & Biosystems Engineering from the MVOS Lab within the Department of Agricultural and Biosystems Engineering at South Dakota State University, Brookings, SD. He holds a bachelor's degree in software engineering from the University of Azad Jammu & Kashmir, Pakistan, and a master's degree in systems engineering from the National University of Sciences & Technology, Pakistan. His research primarily focused on the application of software development, Explainable AI (XAI), applied machine learning, and visual data processing techniques in the field of agricultural engineering. Dr. Usmani is dedicated to addressing challenges in agriculture through the development of innovative solutions aimed at enhancing efficiency and sustainability, exploring how technologies such as image recognition and visual analytics can be leveraged to improve agricultural practices and increase productivity."
+    },
+    {
+      "name": "James Kemeshi",
+      "image": "/images/james.png",
+      "description": "James Kemeshi (co-advised/co-chaired) graduated with his PhD in Agricultural & Biosystems Engineering from South Dakota State University and is now working as a Postdoctoral Research Associate in SDSU's Department of Agricultural and Biosystems Engineering (ABE). During his doctoral studies, he worked primarily at the Precision Agriculture and Automation Laboratory (PAAL) and collaborated with the MVOS Lab on multiple research projects. He earned his bachelor's degree in Agricultural Engineering from the Federal University of Technology Owerri, Nigeria. His research focuses on leveraging machine vision and deep learning technologies to address challenges in agriculture, developing cost-effective ground robotic systems for precision agriculture applications including crop monitoring, targeted spraying, and other automation-driven solutions."
+    },
+    {
+      "name": "Devraj Majhi",
+      "image": "/images/devraj.jpeg",
+      "description": "Devraj Majhi was an undergraduate student in Agricultural Systems Technology at South Dakota State University and served as a research assistant in the Machine Vision and Optical Sensor (MVOS) Lab, supporting projects in AI-based sensing, robotics, and UGV/UAS development for precision agriculture. In the lab, he assisted with field data collection, CAD design, and 3D printing of custom parts using SolidWorks and Autodesk Fusion, and worked with the MVOS research team on testing, presentations, and conference or journal publications."
+    },
     {
       "name": "Samir Bhandari",
       "image": "/images/samir.jpg",
