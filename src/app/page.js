@@ -73,13 +73,13 @@ export default function Home() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
             {/* Left Image */}
-            <div className="flex items-stretch lg:col-span-1">
+            <div className="flex items-center justify-center lg:col-span-1">
               <Image
                 src={welcome.leftImage}
                 alt={welcome.leftImageAlt}
-                width={500}
-                height={400}
-                className="rounded-2xl shadow-xl object-cover w-full h-full min-h-[350px]"
+                width={1075}
+                height={1512}
+                className="rounded-2xl shadow-xl w-full h-auto object-contain"
               />
             </div>
             {/* Center Card */}
