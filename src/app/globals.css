@@ -3,3 +3,62 @@
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+.mvos-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 32vw, 420px);
+  overflow: hidden;
+  background-color: #0b2a4a;
+  isolation: isolate;
+}
+
+.mvos-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mvos-banner__track {
+  position: absolute;
+  left: 0;
+  bottom: 22%;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: mvos-scroll 30s linear infinite;
+  z-index: 2;
+}
+
+.mvos-banner__text {
+  display: inline-block;
+  margin: 0;
+  color: #ffffff;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(1.4rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.mvos-banner:hover .mvos-banner__track {
+  animation-play-state: paused;
+}
+
+@keyframes mvos-scroll {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mvos-banner__track {
+    animation: none;
+    transform: none;
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    padding: 0 1rem;
+  }
+}
+
