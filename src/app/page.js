@@ -51,15 +51,18 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[45vh] min-h-[320px] flex items-center justify-center overflow-hidden">
+      <section className="mvos-banner">
         <Image
           src={hero.backgroundImage}
           alt={hero.subtitle}
           fill
-          className="object-cover brightness-90 contrast-110"
+          className="object-cover object-center"
           priority
-          style={{ objectPosition: "50% 35%" }}
         />
+        <div className="mvos-banner__overlay" aria-hidden="true" />
+        <div className="mvos-banner__track">
+          <p className="mvos-banner__text">{hero.bannerText}</p>
+        </div>
       </section>
 
       {/* Welcome Section - Clean, Equal Height Grid */}

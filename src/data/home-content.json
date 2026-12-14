@@ -1,8 +1,9 @@
 {
   "hero": {
-    "backgroundImage": "/images/drone-field-hero.jpg",
+    "backgroundImage": "/images/drone-banner.png",
     "title": "Welcome to MVOS Lab",
-    "subtitle": "Drone flying over agricultural field - MVOS Lab research"
+    "subtitle": "Drone flying over agricultural field - MVOS Lab research",
+    "bannerText": "Machine Vision and Optical Sensor Lab @ Department of Agricultural & Biosystems Engineering, South Dakota State University"
   },
   "welcome": {
     "title": "Welcome to MVOS Lab",
