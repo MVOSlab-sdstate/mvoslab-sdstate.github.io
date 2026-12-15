@@ -56,7 +56,7 @@ export default function Home() {
           src={hero.backgroundImage}
           alt={hero.subtitle}
           fill
-          className="object-cover object-center"
+          className="object-cover object-[50%_30%]"
           priority
         />
         <div className="mvos-banner__overlay" aria-hidden="true" />
