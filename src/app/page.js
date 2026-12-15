@@ -54,11 +54,20 @@ export default function Home() {
       <section className="mvos-banner">
         <Image
           src={hero.backgroundImage}
-          alt={hero.subtitle}
+          alt=""
           fill
-          className="object-cover object-[50%_30%]"
-          priority
+          className="mvos-banner__backdrop object-cover object-[50%_30%]"
+          aria-hidden="true"
         />
+        <div className="mvos-banner__frame">
+          <Image
+            src={hero.backgroundImage}
+            alt={hero.subtitle}
+            fill
+            className="object-cover object-[50%_30%]"
+            priority
+          />
+        </div>
         <div className="mvos-banner__overlay" aria-hidden="true" />
         <div className="mvos-banner__track">
           <p className="mvos-banner__text">{hero.bannerText}</p>
