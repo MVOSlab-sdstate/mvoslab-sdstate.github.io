@@ -6,7 +6,7 @@
 .mvos-banner {
   position: relative;
   width: 100%;
-  height: max(220px, 28vw);
+  height: max(200px, 21vw);
   overflow: hidden;
   background-color: #0b2a4a;
   isolation: isolate;
