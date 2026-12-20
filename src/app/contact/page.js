@@ -125,7 +125,12 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <form
+                action={`https://formsubmit.co/${encodeURIComponent(recipientEmail)}`}
+                method="POST"
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-4"
+              >
                 {/* Hidden spam honeypot */}
                 <input
                   type="text"
