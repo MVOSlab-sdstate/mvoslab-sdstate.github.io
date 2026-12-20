@@ -2,6 +2,8 @@
 import { useState } from "react";
 import piContent from "../../data/pi-content.json";
 
+const FORMSUBMIT_ID = "e26466624027985be3a99debdd0e96a1";
+
 export default function Contact() {
   const { profile } = piContent;
   const recipientEmail = profile.contact.email;
@@ -27,7 +29,7 @@ export default function Contact() {
 
     try {
       const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
+        `https://formsubmit.co/ajax/${FORMSUBMIT_ID}`,
         {
           method: "POST",
           headers: {
@@ -126,7 +128,7 @@ export default function Contact() {
               </div>
             ) : (
               <form
-                action={`https://formsubmit.co/${encodeURIComponent(recipientEmail)}`}
+                action={`https://formsubmit.co/${FORMSUBMIT_ID}`}
                 method="POST"
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-4"
