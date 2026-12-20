@@ -25,12 +25,6 @@ export default function Footer({ config }) {
                 {link.name}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              className="text-sm text-[#ffd100] hover:text-white transition-colors font-semibold"
-            >
-              Contact
-            </Link>
           </nav>
         </div>
         <div className="text-center text-xs text-white/70 mt-6 max-w-4xl mx-auto leading-relaxed">
