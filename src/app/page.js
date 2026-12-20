@@ -1,7 +1,30 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import homeContent from "../data/home-content.json";
 import React, { useRef, useEffect } from "react";
+import { CpuChipIcon, EyeIcon, SparklesIcon } from "@heroicons/react/24/outline";
+
+const researchPillars = [
+  {
+    title: "Hyperspectral & Optical Sensing",
+    description:
+      "Multi- and hyperspectral imaging pipelines for early crop stress, disease detection, and high-throughput phenotyping.",
+    icon: EyeIcon,
+  },
+  {
+    title: "Autonomous Field Robotics",
+    description:
+      "Custom ground robots and UAV platforms engineered to navigate corn and soybean rows for real-time field scouting.",
+    icon: CpuChipIcon,
+  },
+  {
+    title: "AI & Precision Crop Analytics",
+    description:
+      "Deep learning and computer vision models that turn raw optical data into targeted, sustainable agronomic decisions.",
+    icon: SparklesIcon,
+  },
+];
 
 export default function Home() {
   const { hero, welcome, carousel } = homeContent;
@@ -14,13 +37,13 @@ export default function Home() {
     let frame;
     let speed = 0.5; // px per frame
     let isHovered = false;
-    
+
     setTimeout(() => {
       const startPos = container.scrollWidth / 2 - container.clientWidth;
       container.scrollLeft = startPos;
       scroll = startPos;
     }, 50);
-    
+
     let scroll = 0;
 
     const onMouseEnter = () => { isHovered = true; };
@@ -82,46 +105,74 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
-            {/* Left Image */}
-            <div className="flex items-center justify-center lg:col-span-1">
-              <Image
-                src={welcome.leftImage}
-                alt={welcome.leftImageAlt}
-                width={1075}
-                height={1512}
-                className="rounded-2xl shadow-xl ring-1 ring-[#0033a0]/15 w-full h-auto object-contain bg-white"
-              />
+            {/* Left Image - Matched to Center Card Height */}
+            <div className="flex items-stretch lg:col-span-1">
+              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-[#0033a0]/15 bg-[#0c2340]">
+                <Image
+                  src={welcome.leftImage}
+                  alt={welcome.leftImageAlt}
+                  fill
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
             {/* Center Card */}
             <div className="flex items-stretch lg:col-span-2">
               <div className="bg-white rounded-2xl shadow-xl border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 px-8 py-10 text-[#1e293b] text-lg leading-relaxed flex flex-col justify-center w-full">
                 <p className="text-center md:text-left">{welcome.content}</p>
                 <div className="mt-7 pt-5 border-t border-[#cbd3eb] flex flex-wrap justify-center md:justify-start gap-3">
-                  <a
+                  <Link
                     href="/research"
-                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#0033a0] text-white text-sm font-semibold tracking-wide hover:bg-[#003087] transition-colors"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#0033a0] text-white text-sm font-semibold tracking-wide hover:bg-[#003087] transition-colors shadow-sm"
                   >
                     Explore Research
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="/people"
-                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#ffd100] text-[#0c2340] text-sm font-semibold tracking-wide hover:bg-[#f1c400] transition-colors"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#ffd100] text-[#0c2340] text-sm font-semibold tracking-wide hover:bg-[#f1c400] transition-colors shadow-sm"
                   >
                     Meet the Team
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
-            {/* Right Image */}
+            {/* Right Image - Matched to Center Card Height */}
             <div className="flex items-stretch lg:col-span-1">
-              <Image
-                src={welcome.rightImage}
-                alt={welcome.rightImageAlt}
-                width={500}
-                height={400}
-                className="rounded-2xl shadow-xl ring-1 ring-[#0033a0]/15 object-cover w-full h-full min-h-[350px]"
-              />
+              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-[#0033a0]/15 bg-[#0c2340]">
+                <Image
+                  src={welcome.rightImage}
+                  alt={welcome.rightImageAlt}
+                  fill
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
+          </div>
+
+          {/* Core Research Pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto mt-10">
+            {researchPillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <Link
+                  key={pillar.title}
+                  href="/research"
+                  className="group bg-white/90 hover:bg-white rounded-2xl p-6 shadow-md hover:shadow-xl ring-1 ring-[#0033a0]/10 border-l-4 border-[#0033a0] hover:border-[#ffd100] transition-all flex items-start gap-4"
+                >
+                  <div className="p-2.5 rounded-xl bg-[#0033a0]/10 text-[#0033a0] group-hover:bg-[#0c2340] group-hover:text-[#ffd100] transition-colors shrink-0">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-[#0c2340] group-hover:text-[#0033a0] transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-[#475569] mt-1 leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -129,7 +180,7 @@ export default function Home() {
       {/* Carousel Section - Deep SDSU Navy Gallery Band */}
       <section className="py-12 bg-gradient-to-b from-[#0c2340] to-[#003087] border-t-4 border-[#ffd100]">
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffd100]">
                 Field &amp; Lab Highlights
@@ -138,6 +189,12 @@ export default function Home() {
                 Precision Agriculture in Action
               </h3>
             </div>
+            <Link
+              href="/news"
+              className="text-sm font-semibold text-[#ffd100] hover:text-white transition-colors"
+            >
+              View Publications &amp; News &rarr;
+            </Link>
           </div>
           <div
             ref={carouselRef}
@@ -162,9 +219,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Twitter Feed Section removed - now in welcome section */}
     </main>
   );
 }
-

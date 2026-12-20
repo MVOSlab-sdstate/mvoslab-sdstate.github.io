@@ -17,7 +17,7 @@ const groupOrder = ["Graduate", "Undergraduate", "Other"];
 const groupLabels = {
   Graduate: "Graduate Students",
   Undergraduate: "Undergraduate Students",
-  Other: "Other Members"
+  Other: "Other Members",
 };
 
 export default function People() {
@@ -27,51 +27,60 @@ export default function People() {
   const [modalAlum, setModalAlum] = useState(null);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#0c2340]">
       {/* Hero Section */}
-      <section className="relative h-[40vh] min-h-[260px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[38vh] min-h-[260px] flex items-center justify-center overflow-hidden">
         <Image
           src={hero.backgroundImage}
           alt={hero.title}
           fill
-          className="object-cover brightness-90 contrast-110"
+          className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0033a0]/60 to-[#4a90e2]/30" />
-        <div className="relative z-10 text-center text-white px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-2xl">{hero.title}</h1>
-          <p className="text-lg md:text-2xl max-w-2xl mx-auto drop-shadow-lg font-medium">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0c2340]/85 via-[#003087]/65 to-[#0c2340]/75" />
+        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+          <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-[#ffd100] mb-3">
+            MVOS Lab Members
+          </p>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
+            {hero.title}
+          </h1>
+          <p className="text-lg md:text-xl text-[#e2e8f0] max-w-2xl mx-auto font-medium">
             {hero.subtitle}
           </p>
         </div>
       </section>
+      <div className="w-full h-1 bg-[#ffd100]" aria-hidden="true" />
 
-      {/* Staff Section */}
-      {staff && staff.length > 0 && (
-        <section className="py-12 bg-white">
-          <div className="container mx-auto px-6 max-w-6xl">
-            <div className="mb-12">
-              <h2 className="text-2xl font-bold text-[#0033a0] mb-6 border-b-2 border-[#ffc72c] inline-block px-2">
+      {/* Current Staff & Students */}
+      <section className="py-16 bg-gradient-to-b from-[#dde4f2] to-[#edf1f8]">
+        <div className="container mx-auto px-6 max-w-6xl space-y-14">
+          {staff && staff.length > 0 && (
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#0c2340] mb-8 border-b-4 border-[#ffd100] inline-block pb-1">
                 Staffs
               </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {staff.map((member, idx) => (
-                  <div key={idx} className="bg-white rounded-2xl shadow-lg flex flex-col items-center hover:shadow-2xl transition-shadow border-t-4 border-[#0033a0] relative p-0 max-w-xs mx-auto">
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col items-center border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 overflow-hidden w-full max-w-xs mx-auto"
+                  >
                     <div className="w-full">
                       <Image
                         src={member.image}
                         alt={member.name}
                         width={320}
                         height={200}
-                        className="object-cover w-full h-[200px] rounded-t-2xl"
+                        className="object-cover w-full h-[210px]"
                       />
                     </div>
-                    <div className="flex-1 flex flex-col items-center w-full px-2 py-4">
-                      <h3 className="text-xl font-bold text-[#0033a0] mb-1 text-center break-words leading-tight max-w-full">
+                    <div className="flex-1 flex flex-col items-center w-full px-4 py-5">
+                      <h3 className="text-lg font-bold text-[#0c2340] mb-3 text-center break-words leading-tight">
                         {member.name}
                       </h3>
                       <button
-                        className="mt-auto px-4 py-1 rounded bg-[#0033a0] text-white font-semibold hover:bg-[#002266] transition-colors text-sm"
+                        className="mt-auto px-5 py-1.5 rounded-lg bg-[#0033a0] text-white font-semibold hover:bg-[#003087] transition-colors text-sm"
                         onClick={() => setModalMember(member)}
                       >
                         Read More
@@ -81,44 +90,56 @@ export default function People() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          )}
 
-      {/* Team Members by Group */}
-      <section className="py-12 bg-white">
-        <div className="container mx-auto px-6 max-w-6xl">
           {groupOrder.map((group) =>
             grouped[group] && grouped[group].length > 0 ? (
-              <div key={group} className="mb-12">
-                <h2 className="text-2xl font-bold text-[#0033a0] mb-6 border-b-2 border-[#ffc72c] inline-block px-2">
+              <div key={group}>
+                <h2 className="text-2xl md:text-3xl font-bold text-[#0c2340] mb-8 border-b-4 border-[#ffd100] inline-block pb-1">
                   {groupLabels[group]}
                 </h2>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-6">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
                   {grouped[group].map((member, idx) => (
-                    <div key={idx} className="bg-white rounded-2xl shadow-lg flex flex-col items-center hover:shadow-2xl transition-shadow border-t-4 border-[#0033a0] relative p-0 max-w-xs mx-auto">
+                    <div
+                      key={idx}
+                      className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col items-center border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 overflow-hidden w-full max-w-xs mx-auto"
+                    >
                       <div className="w-full">
                         <Image
                           src={member.image}
                           alt={member.name}
                           width={320}
                           height={200}
-                          className="object-cover w-full h-[200px] rounded-t-2xl"
+                          className="object-cover w-full h-[210px]"
                         />
                       </div>
-                      <div className="flex-1 flex flex-col items-center w-full px-2 py-4">
-                        <h3 className="text-xl font-bold text-[#0033a0] mb-1 text-center break-words leading-tight max-w-full">
+                      <div className="flex-1 flex flex-col items-center w-full px-4 py-5">
+                        <h3 className="text-lg font-bold text-[#0c2340] mb-2 text-center break-words leading-tight">
                           {member.name}
                         </h3>
-                        <div className="flex gap-2 mt-1 mb-3">
-                          {member.socialLinks && member.socialLinks.map((link, i) => (
-                            <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" title={link.name} className="hover:scale-110 transition-transform">
-                              <Image src={link.icon} alt={link.name} width={24} height={24} className="inline-block" />
-                            </a>
-                          ))}
+                        <div className="flex gap-2 mb-4">
+                          {member.socialLinks &&
+                            member.socialLinks.map((link, i) => (
+                              <a
+                                key={i}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={link.name}
+                                className="hover:scale-110 transition-transform"
+                              >
+                                <Image
+                                  src={link.icon}
+                                  alt={link.name}
+                                  width={22}
+                                  height={22}
+                                  className="inline-block"
+                                />
+                              </a>
+                            ))}
                         </div>
                         <button
-                          className="mt-auto px-4 py-1 rounded bg-[#0033a0] text-white font-semibold hover:bg-[#002266] transition-colors text-sm"
+                          className="mt-auto px-5 py-1.5 rounded-lg bg-[#0033a0] text-white font-semibold hover:bg-[#003087] transition-colors text-sm"
                           onClick={() => setModalMember(member)}
                         >
                           Read More
@@ -135,63 +156,87 @@ export default function People() {
 
       {/* Modal for Member Details */}
       {modalMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c2340]/70 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full p-8 relative">
             <button
-              className="absolute top-3 right-3 text-2xl text-gray-400 hover:text-[#0033a0] font-bold"
+              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-[#0c2340] font-bold"
               onClick={() => setModalMember(null)}
               aria-label="Close"
             >
               &times;
             </button>
             <div className="flex flex-col items-center mb-4 w-full">
-              <div className="w-full">
+              <div className="w-full mb-4">
                 <Image
                   src={modalMember.image}
                   alt={modalMember.name}
                   width={320}
                   height={200}
-                  className="object-cover w-full h-[200px] rounded-t-2xl"
+                  className="object-cover w-full h-[220px] rounded-xl"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-[#0033a0] mb-1 text-center break-words leading-tight max-w-full">{modalMember.name}</h3>
+              <h3 className="text-2xl font-bold text-[#0c2340] mb-1 text-center break-words leading-tight">
+                {modalMember.name}
+              </h3>
               <div className="flex gap-2 mt-1 mb-2">
-                {modalMember.socialLinks && modalMember.socialLinks.map((link, i) => (
-                  <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" title={link.name} className="hover:scale-110 transition-transform">
-                    <Image src={link.icon} alt={link.name} width={24} height={24} className="inline-block" />
-                  </a>
-                ))}
+                {modalMember.socialLinks &&
+                  modalMember.socialLinks.map((link, i) => (
+                    <a
+                      key={i}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={link.name}
+                      className="hover:scale-110 transition-transform"
+                    >
+                      <Image
+                        src={link.icon}
+                        alt={link.name}
+                        width={24}
+                        height={24}
+                        className="inline-block"
+                      />
+                    </a>
+                  ))}
               </div>
             </div>
-            <div className="text-gray-700 text-base leading-relaxed whitespace-pre-line mb-2 text-center">
+            <div className="text-[#334155] text-base leading-relaxed whitespace-pre-line text-center">
               {modalMember.description}
             </div>
           </div>
         </div>
       )}
 
-      {/* Alumni */}
-      <section className="py-12 bg-gray-50">
+      {/* Alumni Band */}
+      <section className="py-16 bg-gradient-to-b from-[#0c2340] to-[#003087] border-t-4 border-[#ffd100]">
         <div className="container mx-auto px-6 max-w-6xl">
-          <h2 className="text-2xl font-bold text-[#0033a0] mb-8 text-center">Alumni</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="text-center mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffd100] mb-2">
+              Past Members
+            </p>
+            <h2 className="text-3xl font-bold text-white">Alumni</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {alumni.map((alum, idx) => (
-              <div key={idx} className="bg-white rounded-2xl shadow flex flex-col items-center max-w-xs mx-auto p-0">
+              <div
+                key={idx}
+                className="bg-white rounded-2xl shadow-xl flex flex-col items-center w-full max-w-xs mx-auto overflow-hidden border-t-4 border-[#ffd100]"
+              >
                 <div className="w-full">
                   <Image
                     src={alum.image}
                     alt={alum.name}
                     width={320}
                     height={200}
-                    className="object-cover w-full h-[200px] rounded-t-2xl"
+                    className="object-cover w-full h-[200px]"
                   />
                 </div>
-                <div className="flex-1 flex flex-col items-center w-full px-2 py-4">
-                  <h3 className="text-lg font-bold text-[#0033a0] mb-1 mt-0 text-center break-words leading-tight max-w-full">
+                <div className="flex-1 flex flex-col items-center w-full px-4 py-5">
+                  <h3 className="text-lg font-bold text-[#0c2340] mb-3 text-center break-words leading-tight">
                     {alum.name}
                   </h3>
                   <button
-                    className="mt-2 px-4 py-1 rounded bg-[#0033a0] text-white font-semibold hover:bg-[#002266] transition-colors text-sm"
+                    className="mt-auto px-5 py-1.5 rounded-lg bg-[#0033a0] text-white font-semibold hover:bg-[#003087] transition-colors text-sm"
                     onClick={() => setModalAlum(alum)}
                   >
                     Read More
@@ -204,28 +249,30 @@ export default function People() {
       </section>
 
       {modalAlum && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c2340]/70 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full p-8 relative">
             <button
-              className="absolute top-3 right-3 text-2xl text-gray-400 hover:text-[#0033a0] font-bold"
+              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-[#0c2340] font-bold"
               onClick={() => setModalAlum(null)}
               aria-label="Close"
             >
               &times;
             </button>
             <div className="flex flex-col items-center mb-4 w-full">
-              <div className="w-full">
+              <div className="w-full mb-4">
                 <Image
                   src={modalAlum.image}
                   alt={modalAlum.name}
                   width={320}
                   height={200}
-                  className="object-cover w-full h-[200px] rounded-t-2xl"
+                  className="object-cover w-full h-[220px] rounded-xl"
                 />
               </div>
-              <h3 className="text-2xl font-bold text-[#0033a0] mb-1 text-center break-words leading-tight max-w-full">{modalAlum.name}</h3>
+              <h3 className="text-2xl font-bold text-[#0c2340] mb-1 text-center break-words leading-tight">
+                {modalAlum.name}
+              </h3>
             </div>
-            <div className="text-gray-700 text-base leading-relaxed whitespace-pre-line mb-2 text-center">
+            <div className="text-[#334155] text-base leading-relaxed whitespace-pre-line text-center">
               {modalAlum.description}
             </div>
           </div>
@@ -233,4 +280,4 @@ export default function People() {
       )}
     </main>
   );
-}  
+}

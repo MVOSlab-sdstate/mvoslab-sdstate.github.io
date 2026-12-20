@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Navbar({ config }) {
@@ -8,22 +9,20 @@ export default function Navbar({ config }) {
   const pathname = usePathname();
 
   return (
-    <header className="w-full">
-      {/* Top Yellow Line */}
-      <div className="w-full h-2 bg-[#ffc72c]" />
-      {/* Top Bar */}
-      <div className="bg-[#0033a0] w-full">
-        <div className="container mx-auto flex items-center justify-between px-4 py-2">
-          {/* Left: Site name and university */}
-          <div className="flex flex-col justify-center">
-            <span className="font-bold text-lg md:text-xl text-white leading-tight">
+    <header className="sticky top-0 z-40 w-full shadow-lg">
+      {/* Top SDSU Gold Hairline */}
+      <div className="w-full h-1.5 bg-[#ffd100]" />
+      {/* Top Brand Bar */}
+      <div className="bg-gradient-to-r from-[#0c2340] via-[#003087] to-[#0033a0] w-full">
+        <div className="container mx-auto flex items-center justify-between px-4 py-2.5">
+          <Link href="/" className="flex flex-col justify-center group">
+            <span className="font-bold text-lg md:text-xl text-white leading-tight tracking-tight group-hover:text-[#ffd100] transition-colors">
               {config.siteName}
             </span>
-            <span className="text-xs md:text-sm text-white opacity-80">
+            <span className="text-xs md:text-sm text-[#cbd3eb] font-medium">
               {config.university}
             </span>
-          </div>
-          {/* Right: Department logo */}
+          </Link>
           {config.logo && (
             <div className="flex items-center">
               <Image
@@ -31,27 +30,33 @@ export default function Navbar({ config }) {
                 alt="Department Logo"
                 width={200}
                 height={60}
-                className="object-contain h-16 md:h-20 w-auto"
+                className="object-contain h-14 md:h-16 w-auto"
                 priority
               />
             </div>
           )}
         </div>
       </div>
-      {/* Navigation Bar with container-width separator */}
-      <nav className="bg-[#0033a0] w-full">
-        <div className="container mx-auto px-4 border-t border-blue-600">
-          <ul className="flex flex-wrap justify-center md:justify-start space-x-4 md:space-x-8 py-2">
+      {/* Navigation Bar */}
+      <nav className="bg-[#0c2340]/95 backdrop-blur-md border-t border-white/15 w-full">
+        <div className="container mx-auto px-4">
+          <ul className="flex flex-wrap justify-center md:justify-start gap-1 md:gap-2 py-2">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+              const isActive =
+                pathname === link.href ||
+                (link.href !== "/" && pathname.startsWith(link.href));
               return (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
-                    className={`font-semibold text-white hover:text-[#ffc72c] transition-colors px-2 md:px-3 py-1 rounded ${isActive ? "text-[#ffc72c]" : ""}`}
+                    className={`inline-block font-semibold text-sm tracking-wide transition-colors px-3 py-1.5 rounded-md ${
+                      isActive
+                        ? "bg-[#ffd100] text-[#0c2340]"
+                        : "text-white/90 hover:text-[#ffd100] hover:bg-white/10"
+                    }`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -60,4 +65,4 @@ export default function Navbar({ config }) {
       </nav>
     </header>
   );
-} 
+}
