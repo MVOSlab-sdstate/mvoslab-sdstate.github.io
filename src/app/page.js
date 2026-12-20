@@ -105,22 +105,22 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
-            {/* Left Image - Matched to Center Card Height */}
+            {/* Left Image - Matched to Center Card Height, Uncropped Robot */}
             <div className="flex items-stretch lg:col-span-1">
-              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-[#0033a0]/15 bg-[#0c2340]">
+              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-[#0033a0]/15 bg-gradient-to-b from-[#0c2340] to-[#003087]">
                 <Image
                   src={welcome.leftImage}
                   alt={welcome.leftImageAlt}
                   fill
-                  className="object-cover object-center"
+                  className="object-contain object-center"
                 />
               </div>
             </div>
             {/* Center Card */}
             <div className="flex items-stretch lg:col-span-2">
-              <div className="bg-white rounded-2xl shadow-xl border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 px-8 py-10 text-[#1e293b] text-lg leading-relaxed flex flex-col justify-center w-full">
+              <div className="bg-white rounded-2xl shadow-xl border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 px-8 py-8 text-[#1e293b] text-lg leading-relaxed flex flex-col justify-center w-full">
                 <p className="text-center md:text-left">{welcome.content}</p>
-                <div className="mt-7 pt-5 border-t border-[#cbd3eb] flex flex-wrap justify-center md:justify-start gap-3">
+                <div className="mt-6 pt-4 border-t border-[#cbd3eb] flex flex-wrap justify-center md:justify-start gap-3">
                   <Link
                     href="/research"
                     className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#0033a0] text-white text-sm font-semibold tracking-wide hover:bg-[#003087] transition-colors shadow-sm"

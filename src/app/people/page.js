@@ -157,51 +157,55 @@ export default function People() {
       {/* Modal for Member Details */}
       {modalMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c2340]/70 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
-            <button
-              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-[#0c2340] font-bold"
-              onClick={() => setModalMember(null)}
-              aria-label="Close"
-            >
-              &times;
-            </button>
-            <div className="flex flex-col items-center mb-4 w-full">
-              <div className="w-full mb-4">
-                <Image
-                  src={modalMember.image}
-                  alt={modalMember.name}
-                  width={320}
-                  height={200}
-                  className="object-cover w-full h-[220px] rounded-xl"
-                />
-              </div>
-              <h3 className="text-2xl font-bold text-[#0c2340] mb-1 text-center break-words leading-tight">
-                {modalMember.name}
-              </h3>
-              <div className="flex gap-2 mt-1 mb-2">
-                {modalMember.socialLinks &&
-                  modalMember.socialLinks.map((link, i) => (
-                    <a
-                      key={i}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={link.name}
-                      className="hover:scale-110 transition-transform"
-                    >
-                      <Image
-                        src={link.icon}
-                        alt={link.name}
-                        width={24}
-                        height={24}
-                        className="inline-block"
-                      />
-                    </a>
-                  ))}
-              </div>
+          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div className="flex justify-end px-4 pt-3 pb-1 shrink-0">
+              <button
+                className="text-2xl leading-none text-gray-400 hover:text-[#0c2340] font-bold px-1.5 py-0.5 rounded"
+                onClick={() => setModalMember(null)}
+                aria-label="Close"
+              >
+                &times;
+              </button>
             </div>
-            <div className="text-[#334155] text-base leading-relaxed whitespace-pre-line text-center">
-              {modalMember.description}
+            <div className="overflow-y-auto px-6 sm:px-8 pb-6 sm:pb-8">
+              <div className="flex flex-col items-center mb-4 w-full">
+                <div className="w-full mb-4">
+                  <Image
+                    src={modalMember.image}
+                    alt={modalMember.name}
+                    width={320}
+                    height={200}
+                    className="object-cover w-full h-[220px] rounded-xl"
+                  />
+                </div>
+                <h3 className="text-2xl font-bold text-[#0c2340] mb-1 text-center break-words leading-tight">
+                  {modalMember.name}
+                </h3>
+                <div className="flex gap-2 mt-1 mb-2">
+                  {modalMember.socialLinks &&
+                    modalMember.socialLinks.map((link, i) => (
+                      <a
+                        key={i}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={link.name}
+                        className="hover:scale-110 transition-transform"
+                      >
+                        <Image
+                          src={link.icon}
+                          alt={link.name}
+                          width={24}
+                          height={24}
+                          className="inline-block"
+                        />
+                      </a>
+                    ))}
+                </div>
+              </div>
+              <div className="text-[#334155] text-base leading-relaxed whitespace-pre-line text-center">
+                {modalMember.description}
+              </div>
             </div>
           </div>
         </div>
@@ -250,30 +254,34 @@ export default function People() {
 
       {modalAlum && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c2340]/70 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
-            <button
-              className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-[#0c2340] font-bold"
-              onClick={() => setModalAlum(null)}
-              aria-label="Close"
-            >
-              &times;
-            </button>
-            <div className="flex flex-col items-center mb-4 w-full">
-              <div className="w-full mb-4">
-                <Image
-                  src={modalAlum.image}
-                  alt={modalAlum.name}
-                  width={320}
-                  height={200}
-                  className="object-cover w-full h-[220px] rounded-xl"
-                />
-              </div>
-              <h3 className="text-2xl font-bold text-[#0c2340] mb-1 text-center break-words leading-tight">
-                {modalAlum.name}
-              </h3>
+          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div className="flex justify-end px-4 pt-3 pb-1 shrink-0">
+              <button
+                className="text-2xl leading-none text-gray-400 hover:text-[#0c2340] font-bold px-1.5 py-0.5 rounded"
+                onClick={() => setModalAlum(null)}
+                aria-label="Close"
+              >
+                &times;
+              </button>
             </div>
-            <div className="text-[#334155] text-base leading-relaxed whitespace-pre-line text-center">
-              {modalAlum.description}
+            <div className="overflow-y-auto px-6 sm:px-8 pb-6 sm:pb-8">
+              <div className="flex flex-col items-center mb-4 w-full">
+                <div className="w-full mb-4">
+                  <Image
+                    src={modalAlum.image}
+                    alt={modalAlum.name}
+                    width={320}
+                    height={200}
+                    className="object-cover w-full h-[220px] rounded-xl"
+                  />
+                </div>
+                <h3 className="text-2xl font-bold text-[#0c2340] mb-1 text-center break-words leading-tight">
+                  {modalAlum.name}
+                </h3>
+              </div>
+              <div className="text-[#334155] text-base leading-relaxed whitespace-pre-line text-center">
+                {modalAlum.description}
+              </div>
             </div>
           </div>
         </div>
