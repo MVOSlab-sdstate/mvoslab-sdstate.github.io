@@ -49,7 +49,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#d6ebd9]">
+    <main className="min-h-screen bg-[#0c2340]">
       {/* Hero Section */}
       <section className="mvos-banner">
         <Image
@@ -65,71 +65,103 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="bg-gradient-to-b from-[#dceaf9] via-[#e9f4ee] to-[#d6ebd9]">
-        {/* Welcome Section - Clean, Equal Height Grid */}
-        <section className="py-16">
-          <div className="container mx-auto px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0033a0] mb-10 text-center">
+      {/* Gold accent rule separating banner and content */}
+      <div className="w-full h-1 bg-[#ffd100]" aria-hidden="true" />
+
+      {/* Welcome Section - Soft SDSU Periwinkle Band */}
+      <section className="py-16 bg-gradient-to-b from-[#dde4f2] to-[#edf1f8]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-10">
+            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#003087] mb-2">
+              Machine Vision &bull; Optical Sensing &bull; Autonomous Robotics
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#0c2340]">
               {welcome.title}
             </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
-              {/* Left Image */}
-              <div className="flex items-center justify-center lg:col-span-1">
-                <Image
-                  src={welcome.leftImage}
-                  alt={welcome.leftImageAlt}
-                  width={1075}
-                  height={1512}
-                  className="rounded-2xl shadow-xl w-full h-auto object-contain"
-                />
-              </div>
-              {/* Center Card */}
-              <div className="flex items-stretch lg:col-span-2">
-                <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl border-t-4 border-[#0033a0] px-8 py-10 text-gray-700 text-lg leading-relaxed flex flex-col justify-center w-full">
-                  <p className="text-center md:text-left">{welcome.content}</p>
-                </div>
-              </div>
-              {/* Right Image */}
-              <div className="flex items-stretch lg:col-span-1">
-                <Image
-                  src={welcome.rightImage}
-                  alt={welcome.rightImageAlt}
-                  width={500}
-                  height={400}
-                  className="rounded-2xl shadow-xl object-cover w-full h-full min-h-[350px]"
-                />
-              </div>
-            </div>
+            <div className="w-16 h-1 bg-[#ffd100] mx-auto mt-4 rounded-full" aria-hidden="true" />
           </div>
-        </section>
 
-        {/* Carousel Section - Smooth Auto-Scroll */}
-        <section className="py-10 bg-white/35 border-t border-[#0033a0]/10">
-          <div className="container mx-auto px-6">
-            <div
-              ref={carouselRef}
-              className="flex overflow-x-auto gap-6 pb-2 hide-scrollbar"
-              style={{ scrollBehavior: "auto" }}
-            >
-              {/* Duplicate images for seamless infinite scroll */}
-              {[...carousel.images, ...carousel.images].map((img, idx) => (
-                <div
-                  key={idx}
-                  className="min-w-[160px] md:min-w-[200px] h-32 md:h-36 rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow bg-white flex items-center justify-center"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    width={192}
-                    height={144}
-                    className="object-cover w-full h-full"
-                  />
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+            {/* Left Image */}
+            <div className="flex items-center justify-center lg:col-span-1">
+              <Image
+                src={welcome.leftImage}
+                alt={welcome.leftImageAlt}
+                width={1075}
+                height={1512}
+                className="rounded-2xl shadow-xl ring-1 ring-[#0033a0]/15 w-full h-auto object-contain bg-white"
+              />
+            </div>
+            {/* Center Card */}
+            <div className="flex items-stretch lg:col-span-2">
+              <div className="bg-white rounded-2xl shadow-xl border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 px-8 py-10 text-[#1e293b] text-lg leading-relaxed flex flex-col justify-center w-full">
+                <p className="text-center md:text-left">{welcome.content}</p>
+                <div className="mt-7 pt-5 border-t border-[#cbd3eb] flex flex-wrap justify-center md:justify-start gap-3">
+                  <a
+                    href="/research"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#0033a0] text-white text-sm font-semibold tracking-wide hover:bg-[#003087] transition-colors"
+                  >
+                    Explore Research
+                  </a>
+                  <a
+                    href="/people"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#ffd100] text-[#0c2340] text-sm font-semibold tracking-wide hover:bg-[#f1c400] transition-colors"
+                  >
+                    Meet the Team
+                  </a>
                 </div>
-              ))}
+              </div>
+            </div>
+            {/* Right Image */}
+            <div className="flex items-stretch lg:col-span-1">
+              <Image
+                src={welcome.rightImage}
+                alt={welcome.rightImageAlt}
+                width={500}
+                height={400}
+                className="rounded-2xl shadow-xl ring-1 ring-[#0033a0]/15 object-cover w-full h-full min-h-[350px]"
+              />
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Carousel Section - Deep SDSU Navy Gallery Band */}
+      <section className="py-12 bg-gradient-to-b from-[#0c2340] to-[#003087] border-t-4 border-[#ffd100]">
+        <div className="container mx-auto px-6">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffd100]">
+                Field &amp; Lab Highlights
+              </p>
+              <h3 className="text-xl md:text-2xl font-bold text-white mt-1">
+                Precision Agriculture in Action
+              </h3>
+            </div>
+          </div>
+          <div
+            ref={carouselRef}
+            className="flex overflow-x-auto gap-6 pb-2 hide-scrollbar"
+            style={{ scrollBehavior: "auto" }}
+          >
+            {/* Duplicate images for seamless infinite scroll */}
+            {[...carousel.images, ...carousel.images].map((img, idx) => (
+              <div
+                key={idx}
+                className="min-w-[160px] md:min-w-[200px] h-32 md:h-36 rounded-xl overflow-hidden shadow-lg ring-1 ring-white/20 hover:ring-[#ffd100] transition-all bg-[#0c2340] flex items-center justify-center"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={192}
+                  height={144}
+                  className="object-cover w-full h-full"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Twitter Feed Section removed - now in welcome section */}
     </main>
