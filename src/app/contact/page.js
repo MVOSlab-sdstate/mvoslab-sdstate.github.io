@@ -2,7 +2,7 @@
 import { useState } from "react";
 import piContent from "../../data/pi-content.json";
 
-const FORMSUBMIT_ID = "e26466624027985be3a99debdd0e96a1";
+const WEB3FORMS_ACCESS_KEY = "db77ff63-5503-405f-992d-6ec48d2b830e";
 
 export default function Contact() {
   const { profile } = piContent;
@@ -11,7 +11,7 @@ export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [honeypot, setHoneypot] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -19,7 +19,7 @@ export default function Contact() {
     e.preventDefault();
     if (status === "submitting") return;
 
-    if (honeypot) {
+    if (botcheck) {
       setStatus("success");
       return;
     }
@@ -28,28 +28,25 @@ export default function Contact() {
     setErrorMessage("");
 
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${FORMSUBMIT_ID}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            message: message.trim(),
-            _subject: `MVOS Lab Website Inquiry from ${name.trim()}`,
-            _template: "table",
-            _honey: honeypot,
-          }),
-        }
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          subject: `MVOS Lab Website Inquiry from ${name.trim()}`,
+          from_name: "MVOS Lab Website",
+          botcheck: false,
+        }),
+      });
 
       const data = await response.json().catch(() => ({}));
-      const isSuccess =
-        response.ok && (data.success === "true" || data.success === true);
+      const isSuccess = response.ok && data.success === true;
 
       if (!isSuccess) {
         throw new Error(
@@ -128,20 +125,29 @@ export default function Contact() {
               </div>
             ) : (
               <form
-                action={`https://formsubmit.co/${FORMSUBMIT_ID}`}
+                action="https://api.web3forms.com/submit"
                 method="POST"
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-4"
               >
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value={WEB3FORMS_ACCESS_KEY}
+                />
+                <input
+                  type="hidden"
+                  name="from_name"
+                  value="MVOS Lab Website"
+                />
                 {/* Hidden spam honeypot */}
                 <input
-                  type="text"
-                  name="_honey"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
                   className="hidden"
                   tabIndex={-1}
-                  autoComplete="off"
                   aria-hidden="true"
                 />
                 <input
