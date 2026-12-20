@@ -157,7 +157,7 @@ export default function People() {
       {/* Modal for Member Details */}
       {modalMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c2340]/70 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full p-8 relative">
+          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
             <button
               className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-[#0c2340] font-bold"
               onClick={() => setModalMember(null)}
@@ -250,7 +250,7 @@ export default function People() {
 
       {modalAlum && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c2340]/70 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full p-8 relative">
+          <div className="bg-white rounded-2xl shadow-2xl border-t-4 border-[#ffd100] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
             <button
               className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-[#0c2340] font-bold"
               onClick={() => setModalAlum(null)}
