@@ -1,7 +1,7 @@
 "use client";
 import newsContent from "../../data/news-content.json";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 
 function groupByYear(items) {
   const years = {};
@@ -12,35 +12,263 @@ function groupByYear(items) {
   return Object.entries(years).sort((a, b) => b[0] - a[0]);
 }
 
+function StoryCard({ story, accent = "blue", onOpenLightbox }) {
+  const images = story.images || [];
+  const accentBorder =
+    accent === "gold" ? "border-[#ffd100]" : "border-[#0033a0]";
+
+  const renderGallery = () => {
+    if (images.length === 0) return null;
+
+    if (images.length === 1) {
+      return (
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(story, 0)}
+          className="group relative w-full h-[280px] sm:h-[320px] rounded-xl overflow-hidden bg-[#0c2340]/5 ring-1 ring-[#0033a0]/15 focus:outline-none focus:ring-2 focus:ring-[#0033a0]"
+          aria-label={`View photo: ${images[0].caption}`}
+        >
+          <Image
+            src={images[0].src}
+            alt={images[0].caption}
+            fill
+            className="object-contain bg-[#0c2340]/95 group-hover:scale-[1.02] transition-transform duration-300"
+          />
+          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0c2340]/85 text-white text-xs font-semibold backdrop-blur-sm">
+            Click to expand
+          </span>
+        </button>
+      );
+    }
+
+    if (images.length === 2) {
+      return (
+        <div className="grid grid-cols-2 gap-2.5">
+          {images.map((img, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => onOpenLightbox(story, idx)}
+              className="group relative h-[220px] sm:h-[260px] rounded-xl overflow-hidden bg-[#0c2340] ring-1 ring-[#0033a0]/15 focus:outline-none focus:ring-2 focus:ring-[#0033a0]"
+              aria-label={`View photo ${idx + 1}: ${img.caption}`}
+            >
+              <Image
+                src={img.src}
+                alt={img.caption}
+                fill
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+              />
+            </button>
+          ))}
+        </div>
+      );
+    }
+
+    const thumbs = images.slice(1, 5);
+    const remaining = images.length - 5;
+
+    return (
+      <div className="flex flex-col gap-2.5">
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(story, 0)}
+          className="group relative w-full h-[240px] sm:h-[280px] rounded-xl overflow-hidden bg-[#0c2340] ring-1 ring-[#0033a0]/15 focus:outline-none focus:ring-2 focus:ring-[#0033a0]"
+          aria-label={`View featured photo: ${images[0].caption}`}
+        >
+          <Image
+            src={images[0].src}
+            alt={images[0].caption}
+            fill
+            className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+          />
+          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#0c2340]/85 text-white text-xs font-semibold backdrop-blur-sm">
+            {images.length} Photos &bull; Click to browse
+          </span>
+        </button>
+
+        <div
+          className={`grid gap-2.5 ${
+            thumbs.length === 2
+              ? "grid-cols-2"
+              : thumbs.length === 3
+                ? "grid-cols-3"
+                : "grid-cols-4"
+          }`}
+        >
+          {thumbs.map((img, i) => {
+            const actualIndex = i + 1;
+            const showOverflow = i === thumbs.length - 1 && remaining > 0;
+            return (
+              <button
+                key={actualIndex}
+                type="button"
+                onClick={() => onOpenLightbox(story, actualIndex)}
+                className="group relative h-20 sm:h-24 rounded-lg overflow-hidden bg-[#0c2340] ring-1 ring-[#0033a0]/15 focus:outline-none focus:ring-2 focus:ring-[#0033a0]"
+                aria-label={`View photo ${actualIndex + 1}: ${img.caption}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.caption}
+                  fill
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                />
+                {showOverflow && (
+                  <div className="absolute inset-0 bg-[#0c2340]/75 flex items-center justify-center">
+                    <span className="text-white font-bold text-base sm:text-lg">
+                      +{remaining}
+                    </span>
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <article
+      className={`bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow border-t-4 ${accentBorder} ring-1 ring-[#0033a0]/10 p-6 md:p-8`}
+    >
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <span className="px-3 py-1 rounded-full bg-[#0c2340] text-[#ffd100] text-xs font-bold uppercase tracking-wider">
+          {story.badge}
+        </span>
+        <span className="px-3 py-1 rounded-full bg-[#dde4f2] text-[#003087] text-xs font-bold">
+          {story.date}
+        </span>
+        {story.location && (
+          <span className="text-xs font-medium text-[#64748b]">
+            {story.location}
+          </span>
+        )}
+      </div>
+
+      <h3 className="text-xl md:text-2xl font-bold text-[#0c2340] leading-snug mb-5">
+        {story.title}
+      </h3>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          <p className="text-[#334155] text-sm md:text-base leading-relaxed">
+            {story.summary}
+          </p>
+          {story.highlights && story.highlights.length > 0 && (
+            <ul className="space-y-2 border-t border-[#e2e8f0] pt-4">
+              {story.highlights.map((point, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-sm text-[#475569] leading-relaxed"
+                >
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-[#ffd100] ring-2 ring-[#0033a0]/20 shrink-0" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="lg:col-span-7">{renderGallery()}</div>
+      </div>
+    </article>
+  );
+}
+
 export default function News() {
   const { hero, newsItems, mediaCoverage } = newsContent;
+  const achievements = newsContent.achievements || [];
+  const outreachActivities = newsContent.outreachActivities || [];
+
   const [tab, setTab] = useState("publications");
 
   const publications = [];
   const conferences = [];
-  const awards = [];
+  const legacyAwards = [];
   newsItems.forEach((item) => {
-    if (item.category.toLowerCase().includes("publication")) publications.push(item);
-    else if (item.category.toLowerCase().includes("conference")) conferences.push(item);
-    else if (
+    if (item.category.toLowerCase().includes("publication")) {
+      publications.push(item);
+    } else if (item.category.toLowerCase().includes("conference")) {
+      conferences.push(item);
+    } else if (
       item.category.toLowerCase().includes("award") ||
       item.category.toLowerCase().includes("achievement")
     ) {
-      awards.push(item);
+      legacyAwards.push(item);
     }
   });
+
   const groupedPublications = groupByYear(publications);
   const groupedConferences = groupByYear(conferences);
-  const groupedAwards = groupByYear(awards);
+  const groupedLegacyAwards = groupByYear(legacyAwards);
 
-  const allYears = Array.from(
+  const pubYears = Array.from(
     new Set([
       ...groupedPublications.map(([y]) => y),
       ...groupedConferences.map(([y]) => y),
-      ...groupedAwards.map(([y]) => y),
     ])
   ).sort((a, b) => b - a);
-  const [yearTab, setYearTab] = useState(allYears[0] || "");
+  const [pubYearTab, setPubYearTab] = useState(pubYears[0] || "");
+
+  const awardYears = Array.from(
+    new Set([
+      ...achievements.map((a) => a.year),
+      ...legacyAwards.map((a) => a.year),
+    ])
+  ).sort((a, b) => b - a);
+  const [awardYearTab, setAwardYearTab] = useState("all");
+
+  const outreachYears = Array.from(
+    new Set(outreachActivities.map((o) => o.year))
+  ).sort((a, b) => b - a);
+  const [outreachYearTab, setOutreachYearTab] = useState("all");
+
+  // Photo lightbox state
+  const [lightbox, setLightbox] = useState(null);
+
+  const openLightbox = useCallback((story, index) => {
+    setLightbox({ story, index });
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightbox(null);
+  }, []);
+
+  const stepLightbox = useCallback((delta) => {
+    setLightbox((prev) => {
+      if (!prev) return null;
+      const total = prev.story.images.length;
+      return {
+        ...prev,
+        index: (prev.index + delta + total) % total,
+      };
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const handleKey = (e) => {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightbox, closeLightbox, stepLightbox]);
+
+  const filteredAchievements =
+    awardYearTab === "all"
+      ? achievements
+      : achievements.filter((a) => a.year === awardYearTab);
+
+  const filteredLegacyAwards =
+    awardYearTab === "all"
+      ? groupedLegacyAwards
+      : groupedLegacyAwards.filter(([y]) => y === awardYearTab);
+
+  const filteredOutreach =
+    outreachYearTab === "all"
+      ? outreachActivities
+      : outreachActivities.filter((o) => o.year === outreachYearTab);
 
   return (
     <main className="min-h-screen bg-[#0c2340]">
@@ -56,7 +284,7 @@ export default function News() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0c2340]/85 via-[#003087]/65 to-[#0c2340]/75" />
         <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
           <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-[#ffd100] mb-3">
-            Publications &amp; Press
+            Publications, Press &amp; Outreach
           </p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
             {hero.title}
@@ -77,9 +305,11 @@ export default function News() {
               { id: "publications", label: "Publications" },
               { id: "awards", label: "Awards & Achievements" },
               { id: "media", label: "Media Coverage" },
+              { id: "outreach", label: "Outreach Activities" },
             ].map((item) => (
               <button
                 key={item.id}
+                type="button"
                 className={`px-5 py-2.5 rounded-lg font-semibold text-sm md:text-base transition-colors ${
                   tab === item.id
                     ? "bg-[#0033a0] text-white shadow"
@@ -96,15 +326,16 @@ export default function News() {
           {tab === "publications" && (
             <div>
               <div className="flex flex-wrap gap-2 mb-8">
-                {allYears.map((y) => (
+                {pubYears.map((y) => (
                   <button
                     key={y}
+                    type="button"
                     className={`px-4 py-1.5 rounded-full font-bold text-sm transition-colors ${
-                      yearTab === y
+                      pubYearTab === y
                         ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
                         : "bg-white text-[#475569] hover:text-[#0c2340] ring-1 ring-[#0033a0]/10"
                     }`}
-                    onClick={() => setYearTab(y)}
+                    onClick={() => setPubYearTab(y)}
                   >
                     {y}
                   </button>
@@ -115,7 +346,7 @@ export default function News() {
                 Research Publications
               </h2>
               {groupedPublications
-                .filter(([y]) => y === yearTab)
+                .filter(([y]) => y === pubYearTab)
                 .map(([year, items]) => (
                   <div key={year} className="mb-10">
                     <div className="flex flex-col gap-4">
@@ -157,7 +388,7 @@ export default function News() {
                 Conference Presentations
               </h2>
               {groupedConferences
-                .filter(([y]) => y === yearTab)
+                .filter(([y]) => y === pubYearTab)
                 .map(([year, items]) => (
                   <div key={year} className="mb-8">
                     <div className="flex flex-col gap-4">
@@ -197,62 +428,90 @@ export default function News() {
             </div>
           )}
 
-          {/* Awards Tab */}
+          {/* Awards & Achievements Tab */}
           {tab === "awards" && (
             <div>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {allYears.map((y) => (
-                  <button
-                    key={y}
-                    className={`px-4 py-1.5 rounded-full font-bold text-sm transition-colors ${
-                      yearTab === y
-                        ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
-                        : "bg-white text-[#475569] hover:text-[#0c2340] ring-1 ring-[#0033a0]/10"
-                    }`}
-                    onClick={() => setYearTab(y)}
-                  >
-                    {y}
-                  </button>
-                ))}
-              </div>
-              <h2 className="text-2xl font-bold text-[#0c2340] mb-4">
-                Awards &amp; Achievements
-              </h2>
-              {groupedAwards.filter(([y]) => y === yearTab).length > 0 ? (
-                groupedAwards
-                  .filter(([y]) => y === yearTab)
-                  .map(([year, items]) => (
-                    <div
-                      key={year}
-                      className="bg-white rounded-2xl shadow-lg p-6 md:p-8 border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
-                    >
-                      <ul className="space-y-3 text-[#334155]">
-                        {items.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5">
-                            <span className="mt-2 h-2 w-2 rounded-full bg-[#ffd100] shrink-0" />
-                            <span>
-                              {item.description}
-                              {item.url && (
-                                <a
-                                  href={item.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[#0033a0] font-semibold underline ml-2"
-                                >
-                                  Read more
-                                </a>
-                              )}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))
-              ) : (
-                <div className="bg-white rounded-xl p-6 text-[#64748b]">
-                  No awards for this year.
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-[#0c2340]">
+                    Awards, Presentations &amp; Achievements
+                  </h2>
+                  <p className="text-sm text-[#475569] mt-1">
+                    Student oral &amp; poster presentations, doctoral
+                    milestones, fellowships, and global honors.
+                  </p>
                 </div>
-              )}
+                <div className="flex flex-wrap gap-2">
+                  {["all", ...awardYears].map((y) => (
+                    <button
+                      key={y}
+                      type="button"
+                      className={`px-4 py-1.5 rounded-full font-bold text-sm transition-colors ${
+                        awardYearTab === y
+                          ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
+                          : "bg-white text-[#475569] hover:text-[#0c2340] ring-1 ring-[#0033a0]/10"
+                      }`}
+                      onClick={() => setAwardYearTab(y)}
+                    >
+                      {y === "all" ? "All Years" : y}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-8">
+                {filteredAchievements.map((story) => (
+                  <StoryCard
+                    key={story.id}
+                    story={story}
+                    accent="gold"
+                    onOpenLightbox={openLightbox}
+                  />
+                ))}
+
+                {filteredLegacyAwards.map(([year, items]) => (
+                  <div
+                    key={year}
+                    className="bg-white rounded-2xl shadow-lg p-6 md:p-8 border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
+                  >
+                    <div className="flex items-center gap-2 mb-4">
+                      <span className="px-3 py-1 rounded-full bg-[#dde4f2] text-[#003087] text-xs font-bold">
+                        {year}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#0c2340]">
+                        Fellowships &amp; Recognition
+                      </h3>
+                    </div>
+                    <ul className="space-y-3 text-[#334155]">
+                      {items.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-2 w-2 rounded-full bg-[#ffd100] shrink-0" />
+                          <span>
+                            {item.description}
+                            {item.url && (
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#0033a0] font-semibold underline ml-2"
+                              >
+                                Read more &rarr;
+                              </a>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+
+                {filteredAchievements.length === 0 &&
+                  filteredLegacyAwards.length === 0 && (
+                    <div className="bg-white rounded-xl p-6 text-[#64748b]">
+                      No awards or achievements for this year.
+                    </div>
+                  )}
+              </div>
             </div>
           )}
 
@@ -287,8 +546,121 @@ export default function News() {
               </ul>
             </div>
           )}
+
+          {/* Outreach Activities Tab */}
+          {tab === "outreach" && (
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-[#0c2340]">
+                    Outreach Activities
+                  </h2>
+                  <p className="text-sm text-[#475569] mt-1">
+                    Community STEM showcases, K-12 field robotics
+                    demonstrations, and national ag-tech leadership.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {["all", ...outreachYears].map((y) => (
+                    <button
+                      key={y}
+                      type="button"
+                      className={`px-4 py-1.5 rounded-full font-bold text-sm transition-colors ${
+                        outreachYearTab === y
+                          ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
+                          : "bg-white text-[#475569] hover:text-[#0c2340] ring-1 ring-[#0033a0]/10"
+                      }`}
+                      onClick={() => setOutreachYearTab(y)}
+                    >
+                      {y === "all" ? "All Years" : y}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-8">
+                {filteredOutreach.map((story) => (
+                  <StoryCard
+                    key={story.id}
+                    story={story}
+                    accent="blue"
+                    onOpenLightbox={openLightbox}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
+
+      {/* Full-Resolution Photo Gallery Lightbox */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-50 bg-[#0c2340]/92 backdrop-blur-sm flex flex-col items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.story.title}
+          onClick={closeLightbox}
+        >
+          <div
+            className="w-full max-w-5xl flex flex-col gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 text-white px-1">
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#ffd100]">
+                  {lightbox.index + 1} / {lightbox.story.images.length} &bull;{" "}
+                  {lightbox.story.date}
+                </p>
+                <p className="text-sm sm:text-base font-semibold truncate">
+                  {lightbox.story.title}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close gallery"
+                className="shrink-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center transition-colors"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div className="relative w-full h-[65vh] sm:h-[72vh] rounded-2xl overflow-hidden bg-black/50 ring-1 ring-white/15">
+              <Image
+                src={lightbox.story.images[lightbox.index].src}
+                alt={lightbox.story.images[lightbox.index].caption}
+                fill
+                className="object-contain"
+              />
+              {lightbox.story.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => stepLightbox(-1)}
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0c2340]/80 hover:bg-[#0033a0] text-white text-2xl flex items-center justify-center transition-colors shadow-lg"
+                  >
+                    &#8249;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepLightbox(1)}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0c2340]/80 hover:bg-[#0033a0] text-white text-2xl flex items-center justify-center transition-colors shadow-lg"
+                  >
+                    &#8250;
+                  </button>
+                </>
+              )}
+            </div>
+
+            <p className="text-center text-sm text-[#e2e8f0] px-2">
+              {lightbox.story.images[lightbox.index].caption}
+            </p>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
