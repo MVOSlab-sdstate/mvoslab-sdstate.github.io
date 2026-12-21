@@ -4,6 +4,18 @@
     "title": "Research",
     "subtitle": "Pioneering research in machine vision and optical sensing for agriculture"
   },
+  "featuredVisual": {
+    "eyebrow": "Featured Visualization",
+    "title": "Hyperspectral Imaging in Action: V6 Corn Leaf VIS–NIR Cube",
+    "image": "/images/hyperspectral-cube-corn-spectrum.gif",
+    "imageAlt": "Animated 3D hyperspectral data cube of V6 corn leaf samples with VIS-NIR spectral reflectance profile from 400 to 1000 nm",
+    "description": "Hyperspectral imaging captures hundreds of contiguous spectral bands across every pixel of a leaf sample. This animation illustrates a 3D hyperspectral data cube of corn (Zea mays) leaf patches at the V6 growth stage alongside a live VIS–NIR reflectance profile (400–1000 nm), revealing subtle physiological and stress signatures well before symptoms become visible to the human eye.",
+    "highlights": [
+      "3D spectral–spatial hypercube across visible (400–700 nm) and near-infrared (700–1000 nm) bands",
+      "Targets early-season corn canopy health at the critical V6 growth stage",
+      "Enables automated disease detection, nutrient diagnostics, and high-throughput phenotyping"
+    ]
+  },
   "researchAreas": [
     {
       "title": "Hyperspectral Imaging",
