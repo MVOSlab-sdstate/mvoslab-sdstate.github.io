@@ -3,7 +3,7 @@ import researchContent from "../../data/research-content.json";
 import Image from "next/image";
 
 export default function Research() {
-  const { hero, researchAreas, currentProjects, sponsors } = researchContent;
+  const { hero, featuredVisual, researchAreas, currentProjects, sponsors } = researchContent;
   return (
     <main className="min-h-screen bg-[#0c2340]">
       {/* Hero Section */}
@@ -40,6 +40,45 @@ export default function Research() {
             <h2 className="text-3xl font-bold text-[#0c2340]">Our Research Areas</h2>
             <div className="w-14 h-1 bg-[#ffd100] mx-auto mt-4 rounded-full" aria-hidden="true" />
           </div>
+
+          {featuredVisual && (
+            <div className="mb-12 bg-white rounded-2xl shadow-lg border-t-4 border-[#ffd100] ring-1 ring-[#0033a0]/10 overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-5 bg-white p-5 sm:p-6 flex items-center justify-center lg:border-r border-b lg:border-b-0 border-[#dde4f2]">
+                  <Image
+                    src={featuredVisual.image}
+                    alt={featuredVisual.imageAlt}
+                    width={760}
+                    height={780}
+                    unoptimized
+                    className="w-full max-w-[400px] h-auto rounded-xl"
+                  />
+                </div>
+                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0033a0] mb-2">
+                    {featuredVisual.eyebrow}
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#0c2340] mb-3">
+                    {featuredVisual.title}
+                  </h3>
+                  <p className="text-[#475569] text-sm md:text-base leading-relaxed mb-5">
+                    {featuredVisual.description}
+                  </p>
+                  {featuredVisual.highlights && featuredVisual.highlights.length > 0 && (
+                    <ul className="space-y-2 text-[#334155] text-sm pt-4 border-t border-[#dde4f2]">
+                      {featuredVisual.highlights.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-1.5 h-2 w-2 rounded-full bg-[#ffd100] ring-1 ring-[#0033a0]/30 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {researchAreas.map((area, idx) => (
               <div
