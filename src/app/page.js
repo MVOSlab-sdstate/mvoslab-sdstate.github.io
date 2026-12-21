@@ -91,25 +91,14 @@ export default function Home() {
       {/* Gold accent rule separating banner and content */}
       <div className="w-full h-1 bg-[#ffd100]" aria-hidden="true" />
 
-      {/* Welcome Section - Soft Frosted Field Backdrop */}
-      <section className="relative py-16 overflow-hidden bg-[#dde4f2]">
-        <Image
-          src="/images/home-field-bg.jpg"
-          alt=""
-          fill
-          className="object-cover object-[50%_45%]"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-[#edf1f8]/60 via-[#dde4f2]/65 to-[#dde4f2]/75"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 container mx-auto px-6">
+      {/* Welcome Section - Clean White Background */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
           <div className="text-center mb-10">
-            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#003087] mb-2 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
+            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#003087] mb-2">
               Machine Vision &bull; Optical Sensing &bull; Autonomous Robotics
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0c2340] drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)]">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#0c2340]">
               {welcome.title}
             </h2>
             <div className="w-16 h-1 bg-[#ffd100] mx-auto mt-4 rounded-full" aria-hidden="true" />
