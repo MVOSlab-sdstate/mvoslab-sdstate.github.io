@@ -91,14 +91,23 @@ export default function Home() {
       {/* Gold accent rule separating banner and content */}
       <div className="w-full h-1 bg-[#ffd100]" aria-hidden="true" />
 
-      {/* Welcome Section - Clean White Background */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-6">
+      {/* Welcome Section - Animated Neural Network Background */}
+      <section className="relative py-16 bg-[#07142b] overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-85"
+          style={{ backgroundImage: "url('/images/ai-neural-network-bg.gif')" }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#07142b]/40 via-[#0c2340]/20 to-[#07142b]/50"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 container mx-auto px-6">
           <div className="text-center mb-10">
-            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#003087] mb-2">
+            <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-[#ffd100] mb-2 drop-shadow-sm">
               Machine Vision &bull; Optical Sensing &bull; Autonomous Robotics
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0c2340]">
+            <h2 className="text-3xl md:text-4xl font-bold text-white drop-shadow-sm">
               {welcome.title}
             </h2>
             <div className="w-16 h-1 bg-[#ffd100] mx-auto mt-4 rounded-full" aria-hidden="true" />
@@ -107,7 +116,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
             {/* Left Image - Matched to Center Card Height, Uncropped Robot */}
             <div className="flex items-stretch lg:col-span-1">
-              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-[#0033a0]/15 bg-gradient-to-b from-[#0c2340] to-[#003087]">
+              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-white/20 bg-gradient-to-b from-[#0c2340] to-[#003087]">
                 <Image
                   src={welcome.leftImage}
                   alt={welcome.leftImageAlt}
@@ -118,7 +127,7 @@ export default function Home() {
             </div>
             {/* Center Card */}
             <div className="flex items-stretch lg:col-span-2">
-              <div className="bg-white rounded-2xl shadow-xl border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 px-8 py-8 text-[#1e293b] text-lg leading-relaxed flex flex-col justify-center w-full">
+              <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border-t-4 border-[#ffd100] ring-1 ring-white/20 px-8 py-8 text-[#1e293b] text-lg leading-relaxed flex flex-col justify-center w-full">
                 <p className="text-center md:text-left">{welcome.content}</p>
                 <div className="mt-6 pt-4 border-t border-[#cbd3eb] flex flex-wrap justify-center md:justify-start gap-3">
                   <Link
@@ -138,7 +147,7 @@ export default function Home() {
             </div>
             {/* Right Image - Matched to Center Card Height */}
             <div className="flex items-stretch lg:col-span-1">
-              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-[#0033a0]/15 bg-[#0c2340]">
+              <div className="relative w-full min-h-[380px] rounded-2xl overflow-hidden shadow-xl ring-1 ring-white/20 bg-[#0c2340]">
                 <Image
                   src={welcome.rightImage}
                   alt={welcome.rightImageAlt}
@@ -157,7 +166,7 @@ export default function Home() {
                 <Link
                   key={pillar.title}
                   href="/research"
-                  className="group bg-white/90 hover:bg-white rounded-2xl p-6 shadow-md hover:shadow-xl ring-1 ring-[#0033a0]/10 border-l-4 border-[#0033a0] hover:border-[#ffd100] transition-all flex items-start gap-4"
+                  className="group bg-white/95 hover:bg-white backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl ring-1 ring-white/20 border-l-4 border-[#0033a0] hover:border-[#ffd100] transition-all flex items-start gap-4"
                 >
                   <div className="p-2.5 rounded-xl bg-[#0033a0]/10 text-[#0033a0] group-hover:bg-[#0c2340] group-hover:text-[#ffd100] transition-colors shrink-0">
                     <Icon className="w-6 h-6" />
