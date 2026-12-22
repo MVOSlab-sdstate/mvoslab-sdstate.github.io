@@ -3,6 +3,7 @@ import teachingContent from "../../data/teaching-content.json";
 import Image from "next/image";
 import Link from "next/link";
 import NeuralNetworkPlayground from "../../components/NeuralNetworkPlayground";
+import YoloModelTester from "../../components/YoloModelTester";
 import {
   BookOpenIcon,
   LightBulbIcon,
@@ -102,6 +103,35 @@ export default function Teaching() {
             </Link>
           </div>
           <NeuralNetworkPlayground />
+        </div>
+      </section>
+
+      {/* Interactive YOLO Model Tester */}
+      <section className="py-16 bg-gradient-to-b from-[#dde4f2] to-[#edf1f8] border-t border-[#cbd3eb]">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#003087] mb-2">
+                In-Browser Computer Vision Lab
+              </p>
+              <h2 className="text-3xl font-bold text-[#0c2340]">
+                YOLO Model Tester
+              </h2>
+              <p className="text-[#475569] text-sm md:text-base mt-2 max-w-2xl">
+                Upload any exported Ultralytics YOLO <code>.onnx</code> model and
+                test object detection, segmentation, pose estimation, or
+                classification on your own images — runs 100% locally in your
+                browser.
+              </p>
+            </div>
+            <Link
+              href="/yolo-tester"
+              className="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#0033a0] text-white text-sm font-semibold hover:bg-[#003087] transition-colors shadow-sm shrink-0 self-start md:self-auto"
+            >
+              Open Full Page &rarr;
+            </Link>
+          </div>
+          <YoloModelTester />
         </div>
       </section>
 
