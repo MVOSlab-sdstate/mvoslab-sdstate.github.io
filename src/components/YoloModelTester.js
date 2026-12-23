@@ -4,6 +4,15 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 const ORT_CDN_BASE = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/";
 const ORT_SCRIPT_URL = `${ORT_CDN_BASE}ort.min.js`;
 
+const SAMPLE_ASSETS = {
+  modelUrl: "/yolo-samples/weed-detection-best.onnx",
+  modelLabel: "weed-detection-best.onnx",
+  yamlUrl: "/yolo-samples/weed-data.yaml",
+  yamlLabel: "weed-data.yaml",
+  imageUrl: "/yolo-samples/weed-sample-field.jpg",
+  imageLabel: "weed-sample-field.jpg",
+};
+
 const COCO_SK = [
   [16, 14], [14, 12], [17, 15], [15, 13], [12, 13],
   [6, 12], [7, 13], [6, 7], [6, 8], [7, 9], [8, 10], [9, 11],
@@ -36,41 +45,62 @@ function parseNames(text) {
       .trim();
   const lines = text.replace(/\r/g, "").split("\n");
   const i = lines.findIndex((l) => /^\s*names\s*:/.test(l));
-  if (i < 0) return lines.map(clean).filter(Boolean);
-  const rest = lines[i].replace(/^\s*names\s*:/, "").trim();
+  if (i < 0) {
+    return lines
+      .filter((l) => !/^\s*#/.test(l) && !/^\s*[\w.]+\s*:/.test(l))
+      .map((l) => clean(l.replace(/^\s*-\s*/, "")))
+      .filter(Boolean);
+  }
+  const rest = lines[i]
+    .replace(/^\s*names\s*:/, "")
+    .replace(/#.*$/, "")
+    .trim();
   if (rest.startsWith("[")) {
     let s = rest;
     let j = i;
     while (!s.includes("]") && j + 1 < lines.length) {
       j++;
-      s += lines[j];
+      s += " " + lines[j].replace(/#.*$/, "");
     }
     s = s.slice(s.indexOf("[") + 1, s.lastIndexOf("]"));
     return s.split(",").map(clean).filter(Boolean);
   }
   if (rest.startsWith("{")) {
+    let s = rest;
+    let j = i;
+    while (!s.includes("}") && j + 1 < lines.length) {
+      j++;
+      s += " " + lines[j].replace(/#.*$/, "");
+    }
     const out = [];
-    rest
-      .slice(1, rest.lastIndexOf("}"))
+    s.slice(s.indexOf("{") + 1, s.lastIndexOf("}"))
       .split(",")
       .forEach((t) => {
-        const [k, v] = t.split(":");
-        if (v !== undefined) out[Number(k.trim())] = clean(v);
+        const idx = t.indexOf(":");
+        if (idx > -1) {
+          const k = clean(t.slice(0, idx));
+          const v = clean(t.slice(idx + 1));
+          if (/^\d+$/.test(k) && v) out[Number(k)] = v;
+        }
       });
     return Array.from(out, (x) => x ?? "");
   }
   const out = [];
   for (let j = i + 1; j < lines.length; j++) {
     const l = lines[j];
-    if (l.trim() === "") continue;
-    if (!/^\s/.test(l)) break;
-    let m = l.match(/^\s*(\d+)\s*:\s*(.+)$/);
+    if (l.trim() === "" || /^\s*#/.test(l)) continue;
+    let m = l.match(/^\s*['"]?(\d+)['"]?\s*:\s*(.+)$/);
     if (m) {
       out[Number(m[1])] = clean(m[2]);
       continue;
     }
     m = l.match(/^\s*-\s*(.+)$/);
-    if (m) out.push(clean(m[1]));
+    if (m) {
+      const val = clean(m[1]);
+      if (val) out.push(val);
+      continue;
+    }
+    break;
   }
   return Array.from(out, (x) => x ?? "");
 }
@@ -147,7 +177,9 @@ export default function YoloModelTester() {
   const [classVis, setClassVis] = useState({});
 
   const [modelLoaded, setModelLoaded] = useState(false);
+  const [modelLabel, setModelLabel] = useState("");
   const [loadingModel, setLoadingModel] = useState(false);
+  const [loadingDemo, setLoadingDemo] = useState(false);
   const [modelError, setModelError] = useState("");
   const [outInfo, setOutInfo] = useState([]);
   const [inferError, setInferError] = useState("");
@@ -532,13 +564,12 @@ export default function YoloModelTester() {
     [insize, outInfo, classNames, taskSetting, guessTask, redraw]
   );
 
-  const handleModelUpload = async (file) => {
-    if (!file) return;
+  const loadModelBuffer = async (buffer, label, runOpts = {}) => {
     setLoadingModel(true);
     setModelError("");
     try {
       const ort = await loadOrt();
-      const session = await ort.InferenceSession.create(await file.arrayBuffer(), {
+      const session = await ort.InferenceSession.create(buffer, {
         executionProviders: ["wasm"],
       });
       const S = Number(insize) || 640;
@@ -555,46 +586,91 @@ export default function YoloModelTester() {
       }));
       sessionRef.current = session;
       setOutInfo(info);
+      setModelLabel(label || "model.onnx");
       setModelLoaded(true);
-      if (imgRef.current) {
-        runInference({ outInfo: info });
+      if (imgRef.current && !runOpts.skipAutoRun) {
+        await runInference({ outInfo: info, ...runOpts });
       }
+      return info;
     } catch (e) {
       sessionRef.current = null;
       setModelLoaded(false);
+      setModelLabel("");
       setOutInfo([]);
       setModelError(`Could not load the model: ${e.message}`);
+      return null;
     } finally {
       setLoadingModel(false);
     }
   };
 
-  const handleImageFile = (file) => {
+  const handleModelUpload = async (file) => {
     if (!file) return;
-    if (imgUrlRef.current) URL.revokeObjectURL(imgUrlRef.current);
-    const url = URL.createObjectURL(file);
-    imgUrlRef.current = url;
-    const im = new window.Image();
-    im.onload = () => {
-      imgRef.current = im;
-      rawRef.current = null;
-      setHasImage(true);
-      if (sessionRef.current) {
-        runInference();
-      } else {
-        redraw();
-      }
-    };
-    im.src = url;
+    await loadModelBuffer(await file.arrayBuffer(), file.name);
   };
 
-  const handleApplyNames = (textOverride) => {
+  const handleLoadSampleModel = async (runOpts = {}) => {
+    setLoadingModel(true);
+    setModelError("");
+    try {
+      const resp = await fetch(SAMPLE_ASSETS.modelUrl);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const buffer = await resp.arrayBuffer();
+      return await loadModelBuffer(buffer, SAMPLE_ASSETS.modelLabel, runOpts);
+    } catch (e) {
+      setLoadingModel(false);
+      setModelError(`Could not fetch sample model: ${e.message}`);
+      return null;
+    }
+  };
+
+  const loadImageUrl = (url, { isObjectUrl = false, skipAutoRun = false, runOpts = {} } = {}) =>
+    new Promise((resolve, reject) => {
+      if (imgUrlRef.current) {
+        URL.revokeObjectURL(imgUrlRef.current);
+        imgUrlRef.current = null;
+      }
+      if (isObjectUrl) imgUrlRef.current = url;
+      const im = new window.Image();
+      im.onload = () => {
+        imgRef.current = im;
+        rawRef.current = null;
+        setHasImage(true);
+        if (!skipAutoRun) {
+          if (sessionRef.current) {
+            runInference(runOpts);
+          } else {
+            redraw(runOpts);
+          }
+        }
+        resolve(im);
+      };
+      im.onerror = () => reject(new Error("Failed to load image"));
+      im.src = url;
+    });
+
+  const handleImageFile = (file) => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    loadImageUrl(url, { isObjectUrl: true }).catch(() => {});
+  };
+
+  const handleLoadSampleImage = async (opts = {}) => {
+    try {
+      await loadImageUrl(SAMPLE_ASSETS.imageUrl, opts);
+    } catch (e) {
+      setInferError(`Could not load sample image: ${e.message}`);
+    }
+  };
+
+  const handleApplyNames = (textOverride, { skipAutoRun = false } = {}) => {
     const parsed = parseNames(textOverride ?? namesText);
     setClassNames(parsed);
     setClassVis({});
-    if (sessionRef.current && imgRef.current) {
+    if (!skipAutoRun && sessionRef.current && imgRef.current) {
       runInference({ classNames: parsed, classVis: {} });
     }
+    return parsed;
   };
 
   const handleNamesFile = async (file) => {
@@ -602,6 +678,45 @@ export default function YoloModelTester() {
     const txt = await file.text();
     setNamesText(txt);
     handleApplyNames(txt);
+  };
+
+  const handleLoadSampleYaml = async ({ skipAutoRun = false } = {}) => {
+    try {
+      const resp = await fetch(SAMPLE_ASSETS.yamlUrl);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const txt = await resp.text();
+      setNamesText(txt);
+      return handleApplyNames(txt, { skipAutoRun });
+    } catch (e) {
+      setInferError(`Could not load sample YAML: ${e.message}`);
+      return [];
+    }
+  };
+
+  const handleLoadDemo = async () => {
+    if (loadingDemo) return;
+    setLoadingDemo(true);
+    setInferError("");
+    try {
+      const [parsedNames] = await Promise.all([
+        handleLoadSampleYaml({ skipAutoRun: true }),
+        handleLoadSampleImage({ skipAutoRun: true }),
+      ]);
+      const info = await handleLoadSampleModel({
+        skipAutoRun: true,
+        classNames: parsedNames,
+        classVis: {},
+      });
+      if (info && imgRef.current) {
+        await runInference({
+          outInfo: info,
+          classNames: parsedNames,
+          classVis: {},
+        });
+      }
+    } finally {
+      setLoadingDemo(false);
+    }
   };
 
   const handleDownloadJson = () => {
@@ -636,14 +751,74 @@ export default function YoloModelTester() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-5 items-start">
+    <div className="space-y-5">
+      {/* Quick-Start Pretrained Demo Bar */}
+      <div className="bg-gradient-to-r from-[#0c2340] via-[#003087] to-[#0c2340] text-white rounded-2xl p-4 sm:p-5 shadow-md ring-1 ring-[#0033a0]/20 border-b-4 border-[#ffd100]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#ffd100] mb-1">
+              Quick Start &bull; AST 426L Weed Detection Sample
+            </p>
+            <p className="text-sm font-semibold text-white">
+              Try our pretrained MVOS Lab weed-detection YOLO model right away
+            </p>
+            <p className="text-xs text-[#cbd5e1] mt-1">
+              Includes 4 classes (<code>reference</code>, <code>waterhemp</code>,{" "}
+              <code>foxtail</code>, <code>dandelion</code>), sample <code>data.yaml</code>, and a field test image.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleLoadDemo}
+              disabled={loadingDemo || loadingModel}
+              className="px-4 py-2 rounded-lg bg-[#ffd100] hover:bg-[#f1c400] disabled:opacity-60 text-[#0c2340] text-xs font-bold shadow-sm transition-colors cursor-pointer"
+            >
+              {loadingDemo ? "Loading Demo…" : "Load Full Demo (Model + YAML + Image)"}
+            </button>
+            <a
+              href={SAMPLE_ASSETS.modelUrl}
+              download="best.onnx"
+              className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+            >
+              best.onnx
+            </a>
+            <a
+              href={SAMPLE_ASSETS.yamlUrl}
+              download="data.yaml"
+              className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+            >
+              data.yaml
+            </a>
+            <a
+              href={SAMPLE_ASSETS.imageUrl}
+              download="sample-field.jpg"
+              className="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+            >
+              sample.jpg
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-5 items-start">
       {/* Left Controls Column */}
       <aside className="flex flex-col gap-4">
         {/* 1. Model */}
         <div className="bg-white rounded-2xl p-4 shadow-md ring-1 ring-[#0033a0]/10 border-t-4 border-[#0033a0]">
-          <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0033a0] mb-3">
-            1. Model (.onnx)
-          </h3>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0033a0]">
+              1. Model (.onnx)
+            </h3>
+            <button
+              type="button"
+              onClick={() => handleLoadSampleModel()}
+              disabled={loadingModel || loadingDemo}
+              className="text-[11px] font-semibold text-[#0033a0] hover:text-[#0c2340] underline underline-offset-2 disabled:opacity-50 cursor-pointer"
+            >
+              Load sample model
+            </button>
+          </div>
           <input
             type="file"
             accept=".onnx"
@@ -657,13 +832,14 @@ export default function YoloModelTester() {
             {modelError && <p className="text-[#b00020] font-medium">{modelError}</p>}
             {!loadingModel && !modelError && !modelLoaded && (
               <p className="text-[#64748b]">
-                No model loaded. Runs 100% locally in your browser via ONNX Runtime Web.
+                No model loaded. Upload your <code>.onnx</code> file or click <strong>Load sample model</strong>.
               </p>
             )}
             {!loadingModel && !modelError && modelLoaded && (
               <div className="space-y-1 text-[#1e293b]">
                 <p>
-                  <strong className="text-[#0033a0]">Loaded.</strong> Input {insize}&times;{insize}.
+                  <strong className="text-[#0033a0]">Loaded:</strong>{" "}
+                  <span className="font-mono text-[11px]">{modelLabel}</span> ({insize}&times;{insize})
                 </p>
                 <p className="text-[#475569] break-words">
                   Outputs:{" "}
@@ -749,9 +925,18 @@ export default function YoloModelTester() {
 
         {/* 3. Class names */}
         <div className="bg-white rounded-2xl p-4 shadow-md ring-1 ring-[#0033a0]/10 border-t-4 border-[#0033a0]">
-          <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0033a0] mb-2.5">
-            3. Class Names
-          </h3>
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0033a0]">
+              3. Class Names
+            </h3>
+            <button
+              type="button"
+              onClick={() => handleLoadSampleYaml()}
+              className="text-[11px] font-semibold text-[#0033a0] hover:text-[#0c2340] underline underline-offset-2 cursor-pointer"
+            >
+              Load sample YAML
+            </button>
+          </div>
           <textarea
             value={namesText}
             onChange={(e) => setNamesText(e.target.value)}
@@ -771,8 +956,17 @@ export default function YoloModelTester() {
           >
             Apply names
           </button>
+          {classNames.length > 0 && (
+            <p className="mt-2 text-[11px] font-medium text-[#0033a0] bg-[#edf1f8] rounded-lg px-2.5 py-1.5">
+              Extracted {classNames.length} {classNames.length === 1 ? "class" : "classes"}:{" "}
+              <span className="font-mono text-[#0c2340]">
+                {classNames.slice(0, 8).join(", ")}
+                {classNames.length > 8 ? ` (+${classNames.length - 8} more)` : ""}
+              </span>
+            </p>
+          )}
           <p className="mt-2 text-[11px] text-[#64748b] leading-relaxed">
-            Upload your dataset&apos;s <code>data.yaml</code> or <code>names.txt</code>, or type names directly. Without names, classes display as &ldquo;class 0&rdquo;, &ldquo;class 1&rdquo;, etc.
+            Upload your dataset&apos;s <code>data.yaml</code> or <code>names.txt</code>, or type names directly. Class names are extracted automatically from YAML lists, dicts, or plain text.
           </p>
         </div>
 
@@ -862,9 +1056,18 @@ export default function YoloModelTester() {
 
         {/* 5. Image */}
         <div className="bg-white rounded-2xl p-4 shadow-md ring-1 ring-[#0033a0]/10 border-t-4 border-[#ffd100]">
-          <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0033a0] mb-2.5">
-            5. Image
-          </h3>
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0033a0]">
+              5. Image
+            </h3>
+            <button
+              type="button"
+              onClick={() => handleLoadSampleImage()}
+              className="text-[11px] font-semibold text-[#0033a0] hover:text-[#0c2340] underline underline-offset-2 cursor-pointer"
+            >
+              Load sample image
+            </button>
+          </div>
           <div
             role="button"
             tabIndex={0}
@@ -1092,6 +1295,7 @@ export default function YoloModelTester() {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
