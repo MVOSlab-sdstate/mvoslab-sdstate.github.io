@@ -7,7 +7,7 @@
   "featuredVisual": {
     "eyebrow": "Featured Visualization",
     "title": "Hyperspectral Imaging in Action: V6 Corn Leaf VIS–NIR Cube",
-    "image": "/images/hyperspectral-cube-corn-spectrum.gif",
+    "image": "/images/cube-corn-spectrum-realplant.gif",
     "imageAlt": "Animated 3D hyperspectral data cube of V6 corn leaf samples with VIS-NIR spectral reflectance profile from 400 to 1000 nm",
     "description": "Hyperspectral imaging captures hundreds of contiguous spectral bands across every pixel of a leaf sample. This animation illustrates a 3D hyperspectral data cube of corn (Zea mays) leaf patches at the V6 growth stage alongside a live VIS–NIR reflectance profile (400–1000 nm), revealing subtle physiological and stress signatures well before symptoms become visible to the human eye.",
     "highlights": [
