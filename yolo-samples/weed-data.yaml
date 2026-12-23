@@ -1,0 +1,10 @@
+path: /content/drive/MyDrive/AST426L/weed_export
+train: train/images
+val: valid/images
+test: test/images
+nc: 4
+names:
+- reference
+- waterhemp
+- foxtail
+- dandelion
