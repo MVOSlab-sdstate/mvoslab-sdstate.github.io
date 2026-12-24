@@ -8,6 +8,11 @@
         "objectPosition": "50% 30%"
       },
       {
+        "src": "/images/banner/banner-10.jpg",
+        "alt": "MVOS Lab students and SDSU farm-ng autonomous robot in cornfield",
+        "objectPosition": "50% 50%"
+      },
+      {
         "src": "/images/banner/banner-01.jpg",
         "alt": "MVOS Lab precision agriculture field research panorama",
         "objectPosition": "50% 18%"
