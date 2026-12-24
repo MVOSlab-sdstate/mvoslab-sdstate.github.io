@@ -1,6 +1,49 @@
 {
   "hero": {
     "backgroundImage": "/images/drone-banner.png",
+    "slides": [
+      {
+        "src": "/images/drone-banner.png",
+        "alt": "Drone flying over agricultural field - MVOS Lab research",
+        "objectPosition": "50% 30%"
+      },
+      {
+        "src": "/images/banner/banner-01.jpg",
+        "alt": "MVOS Lab precision agriculture field research panorama"
+      },
+      {
+        "src": "/images/banner/banner-02.jpg",
+        "alt": "MVOS Lab autonomous robotics and field sensing demonstration"
+      },
+      {
+        "src": "/images/banner/banner-03.jpg",
+        "alt": "MVOS Lab agricultural field trials at South Dakota State University"
+      },
+      {
+        "src": "/images/banner/banner-04.jpg",
+        "alt": "MVOS Lab machine vision and optical sensing experiments"
+      },
+      {
+        "src": "/images/banner/banner-05.jpg",
+        "alt": "MVOS Lab crop scouting and sensor integration"
+      },
+      {
+        "src": "/images/banner/banner-06.jpg",
+        "alt": "MVOS Lab research team and field equipment"
+      },
+      {
+        "src": "/images/banner/banner-07.jpg",
+        "alt": "MVOS Lab precision agriculture panoramic field view"
+      },
+      {
+        "src": "/images/banner/banner-08.jpg",
+        "alt": "MVOS Lab optical sensing and UAV field operations"
+      },
+      {
+        "src": "/images/banner/banner-09.jpg",
+        "alt": "MVOS Lab agricultural technology and robotics showcase"
+      }
+    ],
     "title": "Welcome to MVOS Lab",
     "subtitle": "Drone flying over agricultural field - MVOS Lab research",
     "bannerText": "Machine Vision and Optical Sensor Lab @ Department of Agricultural & Biosystems Engineering, South Dakota State University"
