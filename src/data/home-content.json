@@ -9,39 +9,48 @@
       },
       {
         "src": "/images/banner/banner-01.jpg",
-        "alt": "MVOS Lab precision agriculture field research panorama"
+        "alt": "MVOS Lab precision agriculture field research panorama",
+        "objectPosition": "50% 18%"
       },
       {
         "src": "/images/banner/banner-02.jpg",
-        "alt": "MVOS Lab autonomous robotics and field sensing demonstration"
+        "alt": "MVOS Lab autonomous robotics and field sensing demonstration",
+        "objectPosition": "50% 42%"
       },
       {
         "src": "/images/banner/banner-03.jpg",
-        "alt": "MVOS Lab agricultural field trials at South Dakota State University"
+        "alt": "MVOS Lab agricultural field trials at South Dakota State University",
+        "objectPosition": "50% 45%"
       },
       {
         "src": "/images/banner/banner-04.jpg",
-        "alt": "MVOS Lab machine vision and optical sensing experiments"
+        "alt": "MVOS Lab machine vision and optical sensing experiments",
+        "objectPosition": "50% 35%"
       },
       {
         "src": "/images/banner/banner-05.jpg",
-        "alt": "MVOS Lab crop scouting and sensor integration"
+        "alt": "MVOS Lab crop scouting and sensor integration",
+        "objectPosition": "50% 20%"
       },
       {
         "src": "/images/banner/banner-06.jpg",
-        "alt": "MVOS Lab research team and field equipment"
+        "alt": "MVOS Lab research team and field equipment",
+        "objectPosition": "50% 38%"
       },
       {
         "src": "/images/banner/banner-07.jpg",
-        "alt": "MVOS Lab precision agriculture panoramic field view"
+        "alt": "MVOS Lab precision agriculture panoramic field view",
+        "objectPosition": "50% 48%"
       },
       {
         "src": "/images/banner/banner-08.jpg",
-        "alt": "MVOS Lab optical sensing and UAV field operations"
+        "alt": "MVOS Lab optical sensing and UAV field operations",
+        "objectPosition": "50% 30%"
       },
       {
         "src": "/images/banner/banner-09.jpg",
-        "alt": "MVOS Lab agricultural technology and robotics showcase"
+        "alt": "MVOS Lab agricultural technology and robotics showcase",
+        "objectPosition": "50% 45%"
       }
     ],
     "title": "Welcome to MVOS Lab",
