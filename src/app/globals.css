@@ -6,7 +6,7 @@
 .mvos-banner {
   position: relative;
   width: 100%;
-  height: max(200px, 21vw);
+  height: clamp(280px, 32vw, 520px);
   overflow: hidden;
   background-color: #0b2a4a;
   isolation: isolate;
@@ -15,7 +15,7 @@
 .mvos-banner__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 60%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 48%);
   z-index: 1;
   pointer-events: none;
 }
