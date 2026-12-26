@@ -556,12 +556,39 @@
   ],
   "mediaCoverage": {
     "title": "Media Coverage",
-    "description": "The MVOS Lab's research has been featured in various agricultural technology publications and university news outlets, highlighting our contributions to sustainable farming practices and innovative agricultural solutions.",
+    "description": "MVOS Lab and Dr. Yadav's research have been featured in agricultural technology publications, industry partnerships, and university news spotlights highlighting precision agriculture, 5G-enabled robotics, and AI-driven field sensing.",
+    "videos": [
+      {
+        "title": "Texas A&M and AT&T Team Up to Enable Innovative 5G Test Bed",
+        "source": "AT&T & Texas A&M RELLIS Campus",
+        "date": "June 2021",
+        "youtubeId": "pnzXW3lllQM",
+        "url": "https://www.youtube.com/watch?v=pnzXW3lllQM",
+        "summary": "Featured as part of the AT&T and Texas A&M University System RELLIS Campus 5G Innovation Testbed launch — one of the nation's first university-based private 5G mmWave and Sub-6 proving grounds for autonomous agriculture and robotics. During his Ph.D. research at Texas A&M University, Dr. Pappu Yadav demonstrated a custom-developed precision spot-spraying UAS streaming live video over AT&T's low-latency 5G network.",
+        "highlights": [
+          {
+            "label": "0:25–0:27",
+            "seconds": 25,
+            "description": "Dr. Yadav setting up the custom precision spot-spraying UAS"
+          },
+          {
+            "label": "1:11–1:15",
+            "seconds": 71,
+            "description": "Custom 5G-connected precision spraying drone in flight"
+          }
+        ]
+      }
+    ],
     "articles": [
       {
         "title": "Artificial intelligence emerges in agriculture",
         "source": "Farm Progress",
         "url": "https://www.farmprogress.com/technology/ai-emerges-in-agriculture"
+      },
+      {
+        "title": "AT&T, Texas A&M Demonstrate New 5G Research Testbed",
+        "source": "KBTX News (May 2022)",
+        "url": "https://www.kbtx.com/video/2022/05/27/att-texas-am-demonstrate-new-g-research-testbed/"
       }
     ]
   }
