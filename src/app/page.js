@@ -2,6 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import homeContent from "../data/home-content.json";
+import newsContent from "../data/news-content.json";
+import researchContent from "../data/research-content.json";
+import softwareContent from "../data/software-content.json";
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import {
   CpuChipIcon,
@@ -82,6 +85,40 @@ export default function Home() {
   }, [enableTransition]);
 
   const activeDot = slideIndex % slides.length;
+
+  const totalPublications = (newsContent.newsItems || []).reduce(
+    (sum, item) => sum + (item.publications ? item.publications.length : 0),
+    0
+  );
+  const impactStats = [
+    {
+      value: `${totalPublications}+`,
+      label: "Recent Publications (2024–2026)",
+      href: "/news",
+    },
+    {
+      value: `${(researchContent.currentProjects || []).length}`,
+      label: "Active Research Projects",
+      href: "/research",
+    },
+    {
+      value: `${(researchContent.sponsors || []).length}`,
+      label: "Funding & Industry Partners",
+      href: "/research",
+    },
+    {
+      value: `${(softwareContent.resources || []).length}`,
+      label: "Open-Source Tools & Models",
+      href: "/software",
+    },
+  ];
+
+  const latestAchievement = (newsContent.achievements || [])[0];
+  const latestPubs2026 = (
+    (newsContent.newsItems || []).find(
+      (i) => i.year === "2026" && i.category.toLowerCase().includes("publication")
+    )?.publications || []
+  ).slice(0, 2);
 
   // Smooth, continuous auto-scroll for carousel
   useEffect(() => {
@@ -213,13 +250,20 @@ export default function Home() {
       {/* Gold accent rule separating banner and content */}
       <div className="w-full h-1 bg-[#ffd100]" aria-hidden="true" />
 
-      {/* Welcome Section - Animated Neural Network Background */}
+      {/* Welcome Section - Lightweight Looping Neural Network Video Background */}
       <section className="relative py-16 bg-[#07142b] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-85"
-          style={{ backgroundImage: "url('/images/ai-neural-network-bg.gif')" }}
+        <video
+          className="absolute inset-0 w-full h-full object-cover opacity-85 pointer-events-none"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster="/videos/ai-neural-network-poster.jpg"
           aria-hidden="true"
-        />
+        >
+          <source src="/videos/ai-neural-network-bg.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0 bg-gradient-to-b from-[#07142b]/40 via-[#0c2340]/20 to-[#07142b]/50"
           aria-hidden="true"
@@ -264,6 +308,12 @@ export default function Home() {
                   >
                     Meet the Team
                   </Link>
+                  <Link
+                    href="/software"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#edf1f8] text-[#0c2340] text-sm font-semibold tracking-wide hover:bg-[#dde4f2] ring-1 ring-[#0033a0]/20 transition-colors"
+                  >
+                    Software &amp; Tools
+                  </Link>
                 </div>
               </div>
             </div>
@@ -304,6 +354,111 @@ export default function Home() {
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Lab Impact & Latest 2026 Highlights Band */}
+      <section className="py-14 bg-gradient-to-b from-[#dde4f2] to-[#edf1f8] border-t-4 border-[#ffd100]">
+        <div className="container mx-auto px-6 max-w-7xl">
+          {/* Metrics Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {impactStats.map((stat) => (
+              <Link
+                key={stat.label}
+                href={stat.href}
+                className="group bg-white rounded-2xl p-5 shadow-md hover:shadow-lg ring-1 ring-[#0033a0]/10 border-t-4 border-[#0033a0] hover:border-[#ffd100] transition-all text-center"
+              >
+                <div className="text-3xl md:text-4xl font-extrabold text-[#0033a0] group-hover:text-[#0c2340] transition-colors">
+                  {stat.value}
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-[#475569] mt-1">
+                  {stat.label}
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Latest Highlights Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0033a0]">
+                2026 Momentum
+              </p>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#0c2340] mt-1">
+                Latest Research &amp; Lab News
+              </h2>
+            </div>
+            <div className="flex items-center gap-4 text-sm font-semibold">
+              <Link
+                href="/software"
+                className="text-[#0033a0] hover:text-[#0c2340] underline"
+              >
+                Open-Source Tools &rarr;
+              </Link>
+              <Link
+                href="/news"
+                className="text-[#0033a0] hover:text-[#0c2340] underline"
+              >
+                All 2026 Publications &rarr;
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {latestAchievement && (
+              <Link
+                href="/news"
+                className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all ring-1 ring-[#0033a0]/10 border-t-4 border-[#ffd100] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#0c2340] text-[#ffd100] text-[11px] font-bold uppercase tracking-wider">
+                      {latestAchievement.badge}
+                    </span>
+                    <span className="text-xs font-semibold text-[#64748b]">
+                      {latestAchievement.date}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-[#0c2340] group-hover:text-[#0033a0] leading-snug mb-2 line-clamp-3 transition-colors">
+                    {latestAchievement.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed line-clamp-3">
+                    {latestAchievement.summary}
+                  </p>
+                </div>
+                <span className="mt-4 text-xs font-bold text-[#0033a0] group-hover:underline">
+                  Read Story on News &amp; Media &rarr;
+                </span>
+              </Link>
+            )}
+
+            {latestPubs2026.map((pub) => (
+              <a
+                key={pub.title}
+                href={pub.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all ring-1 ring-[#0033a0]/10 border-t-4 border-[#0033a0] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#dde4f2] text-[#003087] text-[11px] font-bold uppercase tracking-wider">
+                      2026 Publication
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-[#0c2340] group-hover:text-[#0033a0] leading-snug mb-2 line-clamp-3 transition-colors">
+                    {pub.title}
+                  </h3>
+                  <p className="text-xs text-[#64748b] leading-relaxed line-clamp-3">
+                    {pub.authors}
+                  </p>
+                </div>
+                <span className="mt-4 text-xs font-bold text-[#0033a0] group-hover:underline">
+                  View Paper &rarr;
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>

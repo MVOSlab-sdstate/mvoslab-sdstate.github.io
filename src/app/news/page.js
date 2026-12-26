@@ -1,7 +1,66 @@
 "use client";
 import newsContent from "../../data/news-content.json";
 import Image from "next/image";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import {
+  MagnifyingGlassIcon,
+  ClipboardDocumentIcon,
+  CheckIcon,
+  ArrowTopRightOnSquareIcon,
+} from "@heroicons/react/24/outline";
+
+function inferPubType(pub, category) {
+  const cat = (category || "").toLowerCase();
+  const authors = (pub.authors || "").toLowerCase();
+  const url = (pub.url || "").toLowerCase();
+  if (cat.includes("conference") || authors.includes("spie")) return "Conference";
+  if (authors.includes("book chapter") || authors.includes("frontiers research topics")) {
+    return "Book / Editorial";
+  }
+  if (url.includes("arxiv.org") || authors.includes("arxiv")) return "Preprint";
+  return "Journal";
+}
+
+function buildBibtex(pub, year, pubType) {
+  const rawAuthors = (pub.authors || "MVOS Lab").split("—")[0].trim();
+  const venue = (pub.authors || "").includes("—")
+    ? pub.authors.split("—").slice(1).join("—").trim()
+    : "";
+  const firstWord = (pub.title || "paper")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .split(/\s+/)
+    .find((w) => w.length > 3) || "paper";
+  const firstAuthorLast = (rawAuthors.split(",")[0] || "mvos")
+    .replace(/edited by\s+/i, "")
+    .trim()
+    .split(/\s+/)
+    .pop()
+    .toLowerCase()
+    .replace(/[^a-z]/g, "") || "mvos";
+  const key = `${firstAuthorLast}${year}${firstWord}`;
+  const bibAuthors = rawAuthors
+    .replace(/^Edited by\s+/i, "")
+    .replace(/,\s*et al\.?/i, " and others")
+    .split(/\s*,\s*/)
+    .filter(Boolean)
+    .join(" and ");
+  const entryType =
+    pubType === "Conference"
+      ? "inproceedings"
+      : pubType === "Book / Editorial"
+        ? "incollection"
+        : "article";
+  const venueField =
+    entryType === "inproceedings"
+      ? `  booktitle={${venue || "Proceedings of SPIE"}},\n`
+      : entryType === "incollection"
+        ? `  booktitle={${venue || "Precision Agriculture Basics"}},\n`
+        : venue
+          ? `  journal={${venue}},\n`
+          : "";
+  return `@${entryType}{${key},\n  title={${pub.title}},\n  author={${bibAuthors}},\n${venueField}  year={${year}},\n  url={${pub.url}}\n}`;
+}
 
 function groupByYear(items) {
   const years = {};
@@ -207,7 +266,63 @@ export default function News() {
       ...groupedConferences.map(([y]) => y),
     ])
   ).sort((a, b) => b - a);
-  const [pubYearTab, setPubYearTab] = useState(pubYears[0] || "");
+  const [pubYearTab, setPubYearTab] = useState(pubYears[0] || "all");
+  const [pubSearch, setPubSearch] = useState("");
+  const [pubTypeFilter, setPubTypeFilter] = useState("All");
+  const [copiedBibKey, setCopiedBibKey] = useState(null);
+
+  const allPubsFlat = useMemo(() => {
+    const rows = [];
+    newsItems.forEach((group) => {
+      const cat = group.category.toLowerCase();
+      if (!cat.includes("publication") && !cat.includes("conference")) return;
+      (group.publications || []).forEach((pub, idx) => {
+        const pubType = inferPubType(pub, group.category);
+        rows.push({
+          ...pub,
+          year: group.year,
+          category: group.category,
+          pubType,
+          _key: `${group.year}-${group.category}-${idx}`,
+        });
+      });
+    });
+    return rows.sort((a, b) => Number(b.year) - Number(a.year));
+  }, [newsItems]);
+
+  const filteredPubs = useMemo(() => {
+    const q = pubSearch.trim().toLowerCase();
+    return allPubsFlat.filter((p) => {
+      if (pubYearTab !== "all" && p.year !== pubYearTab) return false;
+      if (pubTypeFilter !== "All" && p.pubType !== pubTypeFilter) return false;
+      if (
+        q &&
+        !`${p.title} ${p.authors} ${p.year} ${p.pubType}`.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [allPubsFlat, pubYearTab, pubTypeFilter, pubSearch]);
+
+  const filteredResearchPubs = filteredPubs.filter((p) =>
+    p.category.toLowerCase().includes("publication")
+  );
+  const filteredConfPubs = filteredPubs.filter((p) =>
+    p.category.toLowerCase().includes("conference")
+  );
+
+  const handleCopyBibtex = (pub) => {
+    const bib = buildBibtex(pub, pub.year, pub.pubType);
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(bib);
+      setCopiedBibKey(pub._key);
+      setTimeout(
+        () => setCopiedBibKey((prev) => (prev === pub._key ? null : prev)),
+        2000
+      );
+    }
+  };
 
   const awardYears = Array.from(
     new Set([
@@ -325,106 +440,254 @@ export default function News() {
           {/* Publications Tab */}
           {tab === "publications" && (
             <div>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {pubYears.map((y) => (
-                  <button
-                    key={y}
-                    type="button"
-                    className={`px-4 py-1.5 rounded-full font-bold text-sm transition-colors ${
-                      pubYearTab === y
-                        ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
-                        : "bg-white text-[#475569] hover:text-[#0c2340] ring-1 ring-[#0033a0]/10"
-                    }`}
-                    onClick={() => setPubYearTab(y)}
-                  >
-                    {y}
-                  </button>
-                ))}
+              {/* Search & Filter Bar */}
+              <div className="bg-white rounded-2xl shadow-sm ring-1 ring-[#0033a0]/10 p-4 md:p-5 mb-8 space-y-4">
+                <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
+                  <div className="relative flex-1 max-w-xl">
+                    <MagnifyingGlassIcon className="w-5 h-5 text-[#64748b] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="search"
+                      value={pubSearch}
+                      onChange={(e) => {
+                        setPubSearch(e.target.value);
+                        if (e.target.value.trim() && pubYearTab !== "all") {
+                          setPubYearTab("all");
+                        }
+                      }}
+                      placeholder="Search papers by title, author, journal, or topic (e.g. hyperspectral, YOLO, robot)..."
+                      aria-label="Search publications"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f8fafc] border border-[#cbd3eb] text-sm text-[#0c2340] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#0033a0]"
+                    />
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold text-[#475569]">
+                    Showing{" "}
+                    <span className="text-[#0033a0] font-bold">
+                      {filteredPubs.length}
+                    </span>{" "}
+                    of {allPubsFlat.length} publications
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e2e8f0]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#64748b] mr-1">
+                      Year:
+                    </span>
+                    <button
+                      type="button"
+                      className={`px-3.5 py-1 rounded-full font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
+                        pubYearTab === "all"
+                          ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
+                          : "bg-[#f1f5f9] text-[#475569] hover:text-[#0c2340]"
+                      }`}
+                      onClick={() => setPubYearTab("all")}
+                    >
+                      All Years
+                    </button>
+                    {pubYears.map((y) => (
+                      <button
+                        key={y}
+                        type="button"
+                        className={`px-3.5 py-1 rounded-full font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
+                          pubYearTab === y
+                            ? "bg-[#ffd100] text-[#0c2340] shadow-sm"
+                            : "bg-[#f1f5f9] text-[#475569] hover:text-[#0c2340]"
+                        }`}
+                        onClick={() => setPubYearTab(y)}
+                      >
+                        {y}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#64748b] mr-1">
+                      Type:
+                    </span>
+                    {["All", "Journal", "Conference", "Preprint", "Book / Editorial"].map(
+                      (t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setPubTypeFilter(t)}
+                          className={`px-3 py-1 rounded-full font-semibold text-xs transition-colors cursor-pointer ${
+                            pubTypeFilter === t
+                              ? "bg-[#0033a0] text-white shadow-sm"
+                              : "bg-[#f1f5f9] text-[#475569] hover:text-[#0c2340]"
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
               </div>
 
-              <h2 className="text-2xl font-bold text-[#0c2340] mb-4">
-                Research Publications
-              </h2>
-              {groupedPublications
-                .filter(([y]) => y === pubYearTab)
-                .map(([year, items]) => (
-                  <div key={year} className="mb-10">
-                    <div className="flex flex-col gap-4">
-                      {items.map((item) =>
-                        item.publications?.map((pub, i) => (
-                          <a
-                            key={i}
-                            href={pub.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow p-4 flex gap-4 items-center border-l-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
-                          >
-                            <Image
-                              src={pub.image}
-                              alt={pub.title}
-                              width={60}
-                              height={80}
-                              className="rounded object-contain bg-white border border-gray-200 shrink-0"
-                            />
-                            <div className="flex-1">
-                              <div className="font-bold text-[#0c2340] text-base mb-1 line-clamp-2">
-                                {pub.title}
-                              </div>
-                              <div className="text-xs text-[#64748b] mb-1.5 line-clamp-2">
-                                {pub.authors}
-                              </div>
-                              <div className="text-xs font-semibold text-[#0033a0] underline">
-                                View Paper &rarr;
-                              </div>
-                            </div>
-                          </a>
-                        ))
-                      )}
-                    </div>
-                  </div>
-                ))}
+              {filteredPubs.length === 0 && (
+                <div className="bg-white rounded-2xl p-10 text-center ring-1 ring-[#0033a0]/10">
+                  <p className="text-[#475569] font-medium">
+                    No publications matched your current search or filter.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPubSearch("");
+                      setPubTypeFilter("All");
+                      setPubYearTab("all");
+                    }}
+                    className="mt-3 px-4 py-2 rounded-lg bg-[#0033a0] text-white text-sm font-semibold hover:bg-[#003087] cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              )}
 
-              <h2 className="text-2xl font-bold text-[#0c2340] mb-4 mt-10">
-                Conference Presentations
-              </h2>
-              {groupedConferences
-                .filter(([y]) => y === pubYearTab)
-                .map(([year, items]) => (
-                  <div key={year} className="mb-8">
-                    <div className="flex flex-col gap-4">
-                      {items.map((item) =>
-                        item.publications?.map((pub, i) => (
+              {filteredResearchPubs.length > 0 && (
+                <div className="mb-10">
+                  <h2 className="text-2xl font-bold text-[#0c2340] mb-4">
+                    Research Publications ({filteredResearchPubs.length})
+                  </h2>
+                  <div className="flex flex-col gap-4">
+                    {filteredResearchPubs.map((pub) => (
+                      <article
+                        key={pub._key}
+                        className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow p-4 flex gap-4 items-center border-l-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
+                      >
+                        <Image
+                          src={pub.image}
+                          alt={pub.title}
+                          width={60}
+                          height={80}
+                          className="rounded object-contain bg-white border border-gray-200 shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
+                            <span className="px-2 py-0.5 rounded-full bg-[#dde4f2] text-[#003087] text-[11px] font-bold">
+                              {pub.year}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-[#0c2340]/8 text-[#0c2340] text-[11px] font-semibold">
+                              {pub.pubType}
+                            </span>
+                          </div>
                           <a
-                            key={i}
                             href={pub.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow p-4 flex gap-4 items-center border-l-4 border-[#ffd100] ring-1 ring-[#0033a0]/10"
+                            className="font-bold text-[#0c2340] hover:text-[#0033a0] text-base mb-1 line-clamp-2 block transition-colors"
                           >
-                            <Image
-                              src={pub.image}
-                              alt={pub.title}
-                              width={60}
-                              height={80}
-                              className="rounded object-contain bg-white border border-gray-200 shrink-0"
-                            />
-                            <div className="flex-1">
-                              <div className="font-bold text-[#0c2340] text-base mb-1 line-clamp-2">
-                                {pub.title}
-                              </div>
-                              <div className="text-xs text-[#64748b] mb-1.5 line-clamp-2">
-                                {pub.authors}
-                              </div>
-                              <div className="text-xs font-semibold text-[#0033a0] underline">
-                                View Paper &rarr;
-                              </div>
-                            </div>
+                            {pub.title}
                           </a>
-                        ))
-                      )}
-                    </div>
+                          <div className="text-xs text-[#64748b] mb-2.5 line-clamp-2">
+                            {pub.authors}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <a
+                              href={pub.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#0033a0] text-white text-xs font-semibold hover:bg-[#003087] transition-colors"
+                            >
+                              View Paper
+                              <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyBibtex(pub)}
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#edf1f8] text-[#0c2340] text-xs font-semibold hover:bg-[#ffd100]/40 ring-1 ring-[#0033a0]/15 transition-colors cursor-pointer"
+                            >
+                              {copiedBibKey === pub._key ? (
+                                <>
+                                  <CheckIcon className="w-3.5 h-3.5 text-[#0033a0]" />
+                                  BibTeX Copied
+                                </>
+                              ) : (
+                                <>
+                                  <ClipboardDocumentIcon className="w-3.5 h-3.5" />
+                                  Copy BibTeX
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
                   </div>
-                ))}
+                </div>
+              )}
+
+              {filteredConfPubs.length > 0 && (
+                <div className="mb-8">
+                  <h2 className="text-2xl font-bold text-[#0c2340] mb-4 mt-8">
+                    Conference Presentations ({filteredConfPubs.length})
+                  </h2>
+                  <div className="flex flex-col gap-4">
+                    {filteredConfPubs.map((pub) => (
+                      <article
+                        key={pub._key}
+                        className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow p-4 flex gap-4 items-center border-l-4 border-[#ffd100] ring-1 ring-[#0033a0]/10"
+                      >
+                        <Image
+                          src={pub.image}
+                          alt={pub.title}
+                          width={60}
+                          height={80}
+                          className="rounded object-contain bg-white border border-gray-200 shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
+                            <span className="px-2 py-0.5 rounded-full bg-[#ffd100]/30 text-[#0c2340] text-[11px] font-bold">
+                              {pub.year}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-[#0c2340]/8 text-[#0c2340] text-[11px] font-semibold">
+                              {pub.pubType}
+                            </span>
+                          </div>
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-bold text-[#0c2340] hover:text-[#0033a0] text-base mb-1 line-clamp-2 block transition-colors"
+                          >
+                            {pub.title}
+                          </a>
+                          <div className="text-xs text-[#64748b] mb-2.5 line-clamp-2">
+                            {pub.authors}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <a
+                              href={pub.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#0033a0] text-white text-xs font-semibold hover:bg-[#003087] transition-colors"
+                            >
+                              View Paper
+                              <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyBibtex(pub)}
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#edf1f8] text-[#0c2340] text-xs font-semibold hover:bg-[#ffd100]/40 ring-1 ring-[#0033a0]/15 transition-colors cursor-pointer"
+                            >
+                              {copiedBibKey === pub._key ? (
+                                <>
+                                  <CheckIcon className="w-3.5 h-3.5 text-[#0033a0]" />
+                                  BibTeX Copied
+                                </>
+                              ) : (
+                                <>
+                                  <ClipboardDocumentIcon className="w-3.5 h-3.5" />
+                                  Copy BibTeX
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
