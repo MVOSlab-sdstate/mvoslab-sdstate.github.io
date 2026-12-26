@@ -9,6 +9,7 @@
     {"name": "About", "href": "/about"},
     {"name": "PI", "href": "/pi"},
     {"name": "Research", "href": "/research"},
+    {"name": "Software & Tools", "href": "/software"},
     {"name": "Teaching", "href": "/teaching"},
     {"name": "People", "href": "/people"},
     {"name": "News & Media", "href": "/news"}

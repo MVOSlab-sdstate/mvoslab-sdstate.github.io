@@ -1,0 +1,142 @@
+{
+  "hero": {
+    "backgroundImage": "/images/banner/banner-10.jpg",
+    "eyebrow": "Open Science • Reproducible Research",
+    "title": "Software, Models & Tools",
+    "subtitle": "Open-source libraries, pretrained agricultural AI models, and browser-based learning tools from the MVOS Lab"
+  },
+  "resources": [
+    {
+      "id": "mvos-hsi",
+      "category": "Open-Source Libraries",
+      "badge": "Python Package",
+      "year": "2026",
+      "title": "MVOS_HSI — Agricultural Crop Hyperspectral Preprocessing Library",
+      "summary": "End-to-end open-source Python toolkit for leaf-level hyperspectral imaging (HSI): calibrates raw ENVI datacubes, detects and clips individual leaves using NDVI, CI-RedEdge, and GCI vegetation indices, generates ML data augmentations, and plots spectral signatures via Python API or CLI.",
+      "highlights": [
+        "Raw ENVI white/dark reference radiometric calibration",
+        "Automated leaf segmentation via NDVI, CIRedEdge, and GCI masks",
+        "Built-in spectral augmentation & reflectance visualization utilities"
+      ],
+      "snippetLabel": "Quick Install & Usage",
+      "snippet": "pip install mvos-hsi\n# Paper: Aggarwal et al. (2026), arXiv:2604.07656",
+      "bibtex": "@article{aggarwal2026mvos_hsi,\n  title={MVOS\\_HSI: A Python Library for Preprocessing Agricultural Crop Hyperspectral Data},\n  author={Aggarwal, Rishik and Joshi, Krisha and Yadav, Pappu Kumar and Qin, Jianwei and Burks, Thomas F. and Kim, Moon S.},\n  journal={arXiv preprint arXiv:2604.07656},\n  year={2026}\n}",
+      "links": [
+        {
+          "label": "Read Paper (arXiv)",
+          "href": "https://arxiv.org/abs/2604.07656",
+          "external": true,
+          "primary": true
+        },
+        {
+          "label": "MVOS Lab GitHub",
+          "href": "https://github.com/MVOSlab-sdstate",
+          "external": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "weed-yolo-model",
+      "category": "Pretrained Models",
+      "badge": "ONNX Model",
+      "year": "2026",
+      "title": "AST 426L Field Weed Detection YOLO Model",
+      "summary": "Pretrained YOLO object-detection model exported to ONNX for real-time identification of four key field targets (reference, waterhemp, foxtail, dandelion). Ready for browser-local evaluation or edge deployment on agricultural robots and UAVs.",
+      "highlights": [
+        "4 classes: reference, waterhemp, foxtail, dandelion",
+        "Bundled with sample YAML configuration & field test imagery",
+        "Runs 100% locally in-browser via ONNX Runtime Web"
+      ],
+      "snippetLabel": "Classes (weed-data.yaml)",
+      "snippet": "nc: 4\nnames: [reference, waterhemp, foxtail, dandelion]",
+      "links": [
+        {
+          "label": "Test Live in Browser",
+          "href": "/yolo-tester",
+          "external": false,
+          "primary": true
+        },
+        {
+          "label": "Download .onnx (39 MB)",
+          "href": "/yolo-samples/weed-detection-best.onnx",
+          "external": false,
+          "download": true,
+          "primary": false
+        },
+        {
+          "label": "Download data.yaml",
+          "href": "/yolo-samples/weed-data.yaml",
+          "external": false,
+          "download": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "id": "yolo-tester",
+      "category": "Interactive Web Tools",
+      "badge": "Live Browser App",
+      "year": "2026",
+      "title": "YOLO Model Tester (ONNX Runtime Web)",
+      "summary": "Zero-install browser application for evaluating custom YOLO ONNX models across Object Detection, Instance Segmentation, Pose Estimation, and Image Classification — complete with live confidence/IoU sliders, YAML class parsing, and JSON export.",
+      "highlights": [
+        "100% private client-side inference — images never leave your device",
+        "Supports data.yaml / names.txt automatic class extraction",
+        "One-click pretrained weed-detection demo built in"
+      ],
+      "links": [
+        {
+          "label": "Launch YOLO Tester",
+          "href": "/yolo-tester",
+          "external": false,
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "nn-playground",
+      "category": "Interactive Web Tools",
+      "badge": "Live Browser App",
+      "year": "2026",
+      "title": "Interactive Neural Network Playground",
+      "summary": "Visual deep-learning teaching sandbox built for SDSU precision-agriculture and AI courses. Students configure hidden layers, activations (ReLU, tanh, sigmoid), features, and learning rates to watch decision boundaries and loss curves converge in real time.",
+      "highlights": [
+        "4 benchmark datasets (Circle, XOR, Gaussian, Spiral) & 5 input features",
+        "Live SVG weight visualization and real-time decision boundary canvas",
+        "Used in AST 426/426L hands-on machine learning labs"
+      ],
+      "links": [
+        {
+          "label": "Open Playground",
+          "href": "/playground",
+          "external": false,
+          "primary": true
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "title": "Soybean Field Weed Detection UAV Benchmark",
+      "modality": "RGB / Aerial UAS",
+      "paperTitle": "Srivastava et al. (2026), Remote Sensing 18(11), 1720",
+      "paperUrl": "https://www.mdpi.com/2072-4292/18/11/1720",
+      "description": "Multi-growth-stage aerial soybean imagery with bounding-box annotations and unlabeled frames for self-supervised weed detection."
+    },
+    {
+      "title": "Soybean SDS & Citrus Leaf Hyperspectral Signatures",
+      "modality": "VIS–NIR Hyperspectral (400–1000 nm)",
+      "paperTitle": "Frederick et al. (2026), Journal of the ASABE; Yadav et al. (2025)",
+      "paperUrl": "https://doi.org/10.13031/ja.16525",
+      "description": "Calibrated leaf-level hyperspectral reflectance and fluorescence datacubes for early disease severity and band-selection studies."
+    },
+    {
+      "title": "UV-C Fluorescence Food-Contact Surface E. coli Imagery",
+      "modality": "Handheld UV-C Fluorescence",
+      "paperTitle": "Iqbal et al. (2026), Sensors 26(21), 6699 & Applied Sciences 16(2), 968",
+      "paperUrl": "https://www.mdpi.com/1424-8220/26/21/6699",
+      "description": "Multi-concentration E. coli fluorescence imagery across stainless steel, rubber, and plastic food-processing surfaces."
+    }
+  ]
+}
