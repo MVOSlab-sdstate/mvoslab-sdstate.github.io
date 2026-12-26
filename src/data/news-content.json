@@ -6,6 +6,74 @@
   },
   "newsItems": [
     {
+      "year": "2026",
+      "category": "Research Publications",
+      "description": "Our team published eight research works in 2026 spanning peer-reviewed journal articles, a book chapter, an edited Frontiers Research Topic, and open-source hyperspectral software:",
+      "publications": [
+        {
+          "title": "Machine Learning and Artificial Intelligence-Driven Solutions in Precision Agriculture",
+          "authors": "Deepak R. Joshi, Skye Brugler, David Mulla, Jitender Rathore, Ahmed Harb Rabia, Pappu Yadav — Precision Agriculture Basics (Book Chapter)",
+          "image": "/images/pub2026-1-ml-ai-precision-ag.png",
+          "url": "https://books.google.com/books?hl=en&lr=&id=6ogUEgAAQBAJ&oi=fnd&pg=PA435&ots=uqbjk6x_BZ&sig=_7YtSbBY78afnOvA1gD3OccmKiQ#v=onepage&q&f=false"
+        },
+        {
+          "title": "Handheld UV-C Fluorescence Imaging with Cascaded Denoising and Deep Learning for Escherichia coli Concentration Classification on Diverse Food-Contact Surfaces",
+          "authors": "Zafar Iqbal, Thomas F. Burks, Sriram Thota, Akash Singh, Snehit Vaddi, Pappu Yadav, Jianwei Qin, Moon S. Kim, Mark A. Ritenour, Jiuxu Zhang, Fartash Vasefi — Sensors, 26(21), 6699",
+          "image": "/images/pub2026-2-uvc-sensors.png",
+          "url": "https://www.mdpi.com/1424-8220/26/21/6699"
+        },
+        {
+          "title": "AI-Driven Plant Intelligence: Bridging Multimodal Sensing, Adaptive Learning, and Ecological Sustainability in Precision Plant Protection",
+          "authors": "Edited by Xiaojun Jin, Pappu Kumar Yadav, Sunil G. C., Dong Chen — Frontiers Research Topics (Frontiers in Plant Science & Frontiers in Artificial Intelligence)",
+          "image": "/images/pub2026-3-frontiers-plant-intelligence.png",
+          "url": "https://www.frontiersin.org/research-topics/70727/ai-driven-plant-intelligence-bridging-multimodal-sensing-adaptive-learning-and-ecological-sustainability-in-precision-plant-protection/magazine"
+        },
+        {
+          "title": "Benchmarking Object Detection and a Novel Self-Supervised Framework for Weed Detection in Soybean",
+          "authors": "Dhiraj Srivastava, Vijay Singh, Rutvij Wamanse, Song Li, Kevin Kochersberger, Simerjeet Virk, Pappu Yadav — Remote Sensing, 18(11), 1720",
+          "image": "/images/pub2026-4-soybean-weed-detection.png",
+          "url": "https://www.mdpi.com/2072-4292/18/11/1720"
+        },
+        {
+          "title": "MVOS_HSI: A Python Library for Preprocessing Agricultural Crop Hyperspectral Data",
+          "authors": "Rishik Aggarwal, Krisha Joshi, Pappu Kumar Yadav, Jianwei Qin, Thomas F. Burks, Moon S. Kim — arXiv:2604.07656",
+          "image": "/images/pub2026-5-mvos-hsi.png",
+          "url": "https://arxiv.org/abs/2604.07656"
+        },
+        {
+          "title": "Development of a low-cost ground robot for real-time ArUco marker localization using lightweight deep learning models on an edge device",
+          "authors": "James Kemeshi, Young Chang, Mohammad Ashik Alahe, Sainath Reddy Gummi, Pappu Kumar Yadav — Smart Agricultural Technology, 13, 101898",
+          "image": "/images/pub2026-6-aruco-ground-robot.png",
+          "url": "https://doi.org/10.1016/j.atech.2026.101898"
+        },
+        {
+          "title": "Detecting Escherichia coli on Conventional Food Processing Surfaces Using UV-C Fluorescence Imaging and Deep Learning",
+          "authors": "Zafar Iqbal, Thomas F. Burks, Snehit Vaddi, Pappu Kumar Yadav, Quentin Frederick, Satya Aakash Chowdary Obellaneni, Jianwei Qin, Moon Kim, Mark A. Ritenour, Jiuxu Zhang, Fartash Vasefi — Applied Sciences, 16(2), 968",
+          "image": "/images/pub2026-7-ecoli-applied-sciences.png",
+          "url": "https://www.mdpi.com/2076-3417/16/2/968"
+        },
+        {
+          "title": "Multiclass Citrus Leaf Disease Inspection with Region Classification and Hyperspectral Imagery",
+          "authors": "Quentin Frederick, Thomas F. Burks, Md Zafar Iqbal, Satya A. C. Obellaneni, Jianwei Qin, Moon S. Kim, Megan M. Dewdney, Jonathan A. Watson, Pappu Yadav — Journal of the ASABE, 69(4), 559–570",
+          "image": "/images/pub2026-8-citrus-asabe.png",
+          "url": "https://doi.org/10.13031/ja.16525"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "category": "Conference Presentations",
+      "description": "Conference proceedings presented at SPIE Sensing for Agriculture and Food Quality and Safety XVIII (June 2026):",
+      "publications": [
+        {
+          "title": "AI-based detection of E. coli concentration levels on diverse food-contact surfaces using UV-C fluorescence-based CSI-D+ handheld and Yolov11 deep learning",
+          "authors": "Thomas Burks, Zafar Iqbal, Sriram Thota, Akash Singh, Hemanth Krishna Maraboina, Snehit Vaddi, Pappu Kumar Yadav, Jianwei Qin, Moon Kim, Mark A. Ritenour, Jiuxu Zhang, Fartash Vasefi — SPIE Vol. 14053 (June 2026)",
+          "image": "/images/conf2026-1-spie-ecoli-yolov11.png",
+          "url": "https://doi.org/10.1117/12.3095051"
+        }
+      ]
+    },
+    {
       "year": "2025",
       "category": "Research Publications",
       "description": "Our team has published four significant research papers in 2025, advancing the field of precision agriculture through innovative AI and robotics applications:",
