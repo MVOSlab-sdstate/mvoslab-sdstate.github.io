@@ -241,6 +241,12 @@ export default function News() {
   const [tab, setTab] = useState("publications");
   const [videoStart, setVideoStart] = useState({});
 
+  useEffect(() => {
+    if (tab !== "media") {
+      setVideoStart({});
+    }
+  }, [tab]);
+
   const publications = [];
   const conferences = [];
   const legacyAwards = [];
@@ -847,28 +853,42 @@ export default function News() {
                                     Key Moments (click to jump)
                                   </p>
                                   <div className="flex flex-col gap-2">
-                                    {video.highlights.map((hl, hIdx) => (
-                                      <button
-                                        key={hIdx}
-                                        type="button"
-                                        onClick={() =>
-                                          setVideoStart((prev) => ({
-                                            ...prev,
-                                            [video.youtubeId]: {
-                                              seconds: hl.seconds,
-                                              tick: Date.now(),
-                                            },
-                                          }))
-                                        }
-                                        className="text-left flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#f8fafc] hover:bg-[#dde4f2] border border-[#dde4f2] transition-colors text-xs sm:text-sm text-[#0c2340]"
-                                      >
-                                        <span className="px-2 py-0.5 rounded bg-[#0033a0] text-white font-mono text-xs font-semibold shrink-0">
-                                          {hl.label}
-                                        </span>
-                                        <span>{hl.description}</span>
-                                      </button>
-                                    ))}
+                                    {video.highlights.map((hl, hIdx) => {
+                                      const isSelected =
+                                        activeStart?.seconds === hl.seconds;
+                                      return (
+                                        <button
+                                          key={hIdx}
+                                          type="button"
+                                          onClick={() =>
+                                            setVideoStart((prev) => ({
+                                              ...prev,
+                                              [video.youtubeId]: {
+                                                seconds: hl.seconds,
+                                                label: hl.label,
+                                                tick: Date.now(),
+                                              },
+                                            }))
+                                          }
+                                          className={`text-left flex items-center gap-2.5 px-3 py-2 rounded-lg border transition-colors text-xs sm:text-sm text-[#0c2340] ${
+                                            isSelected
+                                              ? "bg-[#dde4f2] border-[#0033a0] font-medium"
+                                              : "bg-[#f8fafc] hover:bg-[#dde4f2] border-[#dde4f2]"
+                                          }`}
+                                        >
+                                          <span className="px-2 py-0.5 rounded bg-[#0033a0] text-white font-mono text-xs font-semibold shrink-0">
+                                            {hl.label}
+                                          </span>
+                                          <span>{hl.description}</span>
+                                        </button>
+                                      );
+                                    })}
                                   </div>
+                                  {activeStart && (
+                                    <p className="text-xs text-[#003087] font-medium pt-1">
+                                      Jumped to {activeStart.label} — press Play in the player if your browser pauses autoplay.
+                                    </p>
+                                  )}
                                 </div>
                               )}
                             </div>
