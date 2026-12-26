@@ -224,16 +224,34 @@ export default function Research() {
                 key={idx}
                 className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow flex flex-col items-center justify-center p-6 border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
               >
-                <Image
-                  src={s.logo}
-                  alt={s.name}
-                  width={120}
-                  height={120}
-                  className="object-contain h-24 mb-3 mx-auto transition-transform duration-200 hover:scale-105"
-                />
+                {s.logo ? (
+                  <Image
+                    src={s.logo}
+                    alt={s.name}
+                    width={120}
+                    height={120}
+                    className="object-contain h-24 mb-3 mx-auto transition-transform duration-200 hover:scale-105"
+                  />
+                ) : (
+                  <div className="h-24 mb-3 flex items-center justify-center">
+                    <div className="px-5 py-3 rounded-xl bg-gradient-to-br from-[#0c2340] to-[#0033a0] text-white border-b-2 border-[#ffd100] shadow-sm text-center">
+                      <span className="block text-xl font-bold tracking-wider">
+                        {s.monogram || s.name.slice(0, 2).toUpperCase()}
+                      </span>
+                      <span className="block text-[10px] uppercase tracking-[0.18em] text-[#ffd100] font-semibold mt-0.5">
+                        Partner
+                      </span>
+                    </div>
+                  </div>
+                )}
                 <span className="text-sm text-[#0c2340] text-center font-semibold">
                   {s.name}
                 </span>
+                {s.subtitle && (
+                  <span className="text-xs text-[#64748b] text-center mt-1">
+                    {s.subtitle}
+                  </span>
+                )}
               </div>
             ))}
           </div>
