@@ -314,6 +314,12 @@ export default function Home() {
                   >
                     Software &amp; Tools
                   </Link>
+                  <Link
+                    href="/join"
+                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-white text-[#0033a0] text-sm font-semibold tracking-wide hover:bg-[#edf1f8] ring-1 ring-[#0033a0]/25 transition-colors"
+                  >
+                    Join the Lab
+                  </Link>
                 </div>
               </div>
             </div>

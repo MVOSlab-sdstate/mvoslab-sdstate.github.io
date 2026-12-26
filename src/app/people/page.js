@@ -1,6 +1,7 @@
 "use client";
 import peopleContent from "../../data/people-content.json";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useState } from "react";
 
 function groupMembers(members) {
@@ -55,6 +56,27 @@ export default function People() {
       {/* Current Staff & Students */}
       <section className="py-16 bg-gradient-to-b from-[#dde4f2] to-[#edf1f8]">
         <div className="container mx-auto px-6 max-w-6xl space-y-14">
+          {/* Join the Lab CTA Banner */}
+          <div className="bg-gradient-to-r from-[#0c2340] via-[#003087] to-[#0c2340] rounded-2xl shadow-lg p-6 md:p-8 border-l-4 border-[#ffd100] flex flex-col md:flex-row md:items-center justify-between gap-4 text-white">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffd100] mb-1">
+                Open Opportunities
+              </p>
+              <h2 className="text-xl md:text-2xl font-bold">
+                Interested in Joining the MVOS Lab?
+              </h2>
+              <p className="text-sm text-[#e2e8f0] mt-1 max-w-2xl">
+                We welcome motivated Ph.D., M.S., and SDSU undergraduate students passionate about AI, hyperspectral imaging, and agricultural robotics.
+              </p>
+            </div>
+            <Link
+              href="/join"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#ffd100] text-[#0c2340] text-sm font-bold hover:bg-[#f1c400] transition-colors shadow shrink-0"
+            >
+              Join the Lab &rarr;
+            </Link>
+          </div>
+
           {staff && staff.length > 0 && (
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-[#0c2340] mb-8 border-b-4 border-[#ffd100] inline-block pb-1">

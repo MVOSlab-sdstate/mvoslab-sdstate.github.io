@@ -4,6 +4,7 @@ import Image from "next/image";
 
 export default function Research() {
   const { hero, featuredVisual, researchAreas, currentProjects, sponsors } = researchContent;
+  const platforms = researchContent.platforms || [];
   return (
     <main className="min-h-screen bg-[#0c2340]">
       {/* Hero Section */}
@@ -147,6 +148,63 @@ export default function Research() {
           </div>
         </div>
       </section>
+
+      {/* Lab Hardware & Platforms */}
+      {platforms.length > 0 && (
+        <section className="py-16 bg-gradient-to-b from-[#edf1f8] to-[#dde4f2] border-t-4 border-[#0033a0]">
+          <div className="container mx-auto px-6 max-w-7xl">
+            <div className="text-center mb-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#003087] mb-2">
+                Infrastructure &amp; Facilities
+              </p>
+              <h2 className="text-3xl font-bold text-[#0c2340]">
+                Lab Hardware &amp; Research Platforms
+              </h2>
+              <p className="text-sm md:text-base text-[#475569] max-w-2xl mx-auto mt-2">
+                Real-world robotic, aerial, optical, and edge-AI platforms deployed across SDSU research farms and greenhouse facilities.
+              </p>
+              <div className="w-14 h-1 bg-[#ffd100] mx-auto mt-4 rounded-full" aria-hidden="true" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {platforms.map((plat) => (
+                <article
+                  key={plat.name}
+                  className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 flex flex-col"
+                >
+                  <div className="relative h-48 w-full bg-[#0c2340] overflow-hidden">
+                    <Image
+                      src={plat.image}
+                      alt={plat.name}
+                      fill
+                      unoptimized={plat.image.endsWith(".gif")}
+                      className={
+                        plat.image.endsWith(".gif")
+                          ? "object-contain bg-white p-2"
+                          : "object-cover object-center"
+                      }
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0c2340]/85 text-[#ffd100] text-[11px] font-bold uppercase tracking-wider backdrop-blur-xs">
+                      {plat.category}
+                    </span>
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="text-lg font-bold text-[#0c2340] leading-snug mb-2">
+                      {plat.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#0033a0] mb-3">
+                      {plat.specs}
+                    </p>
+                    <p className="text-sm text-[#475569] leading-relaxed mt-auto">
+                      {plat.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Sponsors */}
       <section className="py-16 bg-gradient-to-b from-[#dde4f2] to-[#edf1f8]">
