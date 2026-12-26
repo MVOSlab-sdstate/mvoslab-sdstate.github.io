@@ -189,11 +189,18 @@
       "description": "Unmanned aerial platforms for high-throughput field mapping, spray-pattern analysis, and AI-driven real-time targeted applications."
     },
     {
-      "name": "VIS–NIR Hyperspectral Imaging Systems",
+      "name": "State-of-the-Art VIS–NIR Hyperspectral Imaging System",
       "category": "Optical Sensing",
-      "image": "/images/cube-corn-spectrum-realplant.gif",
-      "specs": "400–1000 nm spectral range • Push-broom & leaf-level rigs • MVOS_HSI calibration pipeline",
-      "description": "Lab and field hyperspectral cameras capturing hundreds of narrow spectral bands for early disease, nitrogen, and water-stress diagnostics."
+      "image": "/images/platforms/hsi-system.jpg",
+      "specs": "400–1000 nm push-broom imaging • Motorized linear stage • MVOS_HSI calibration pipeline",
+      "description": "State-of-the-art enclosed benchtop and field hyperspectral imaging rigs with automated line-scan stages and reference calibration for early disease, nitrogen, and stress diagnostics."
+    },
+    {
+      "name": "UAS Thermal Imaging System",
+      "category": "Thermal & Aerial Sensing",
+      "image": "/images/platforms/thermal-uas.jpg",
+      "specs": "FLIR radiometric thermal camera • UAS-mounted payload • Real-time AI anomaly detection",
+      "description": "Drone-integrated thermal imaging platform combining radiometric thermography with deep learning to detect tears and holes in agricultural plastic tarps as well as early crop water stress."
     },
     {
       "name": "High-Clearance Corn-Row Sensing & Spot-Spray Rig",
