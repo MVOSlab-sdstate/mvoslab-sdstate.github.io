@@ -173,6 +173,50 @@
       "description": "Developing AI-powered computer vision systems for accurate pose estimation and orientation detection of peppers to enable precise robotic harvesting operations."
     }
   ],
+  "platforms": [
+    {
+      "name": "farm-ng Amiga Autonomous Ground Robot",
+      "category": "Field Robotics",
+      "image": "/images/banner/banner-10.jpg",
+      "specs": "Modular electric rover • RTK-GPS • Custom sensor boom & targeted spot-spray actuators",
+      "description": "Primary autonomous field platform for real-time weed detection, canopy-aware spraying, and inter-row corn and soybean scouting."
+    },
+    {
+      "name": "Custom Targeted-Spraying & Sensing UAS Fleet",
+      "category": "Aerial Robotics",
+      "image": "/images/drone-banner.png",
+      "specs": "Multi-rotor agricultural UAS • Multispectral/RGB payloads • Precision nozzle telemetry",
+      "description": "Unmanned aerial platforms for high-throughput field mapping, spray-pattern analysis, and AI-driven real-time targeted applications."
+    },
+    {
+      "name": "VIS–NIR Hyperspectral Imaging Systems",
+      "category": "Optical Sensing",
+      "image": "/images/cube-corn-spectrum-realplant.gif",
+      "specs": "400–1000 nm spectral range • Push-broom & leaf-level rigs • MVOS_HSI calibration pipeline",
+      "description": "Lab and field hyperspectral cameras capturing hundreds of narrow spectral bands for early disease, nitrogen, and water-stress diagnostics."
+    },
+    {
+      "name": "High-Clearance Corn-Row Sensing & Spot-Spray Rig",
+      "category": "Field Robotics",
+      "image": "/images/banner/banner-06.jpg",
+      "specs": "Adjustable row clearance • Onboard touch controller • Multi-camera stereo/RGB-D array",
+      "description": "Custom tall-canopy robotic gantry engineered to navigate mid- to late-season corn rows for side-dressing and stem disease detection."
+    },
+    {
+      "name": "PhenAI-Bot Greenhouse 3D Phenotyping System",
+      "category": "Controlled Environment",
+      "image": "/images/banner/banner-01.jpg",
+      "specs": "RGB-D 3D reconstruction • Multi-view gantry • Automated plant architecture extraction",
+      "description": "Greenhouse robotics and 3D computer vision testbed for high-throughput phenotyping of soybean, sunflower, and pepper varieties."
+    },
+    {
+      "name": "Edge AI, ArUco Localization & UV-C Fluorescence Suite",
+      "category": "Edge Compute & Food Safety",
+      "image": "/images/banner/banner-09.jpg",
+      "specs": "NVIDIA Jetson edge GPUs • ONNX/YOLO real-time inference • Handheld UV-C CSI-D+ imaging",
+      "description": "Low-latency embedded vision stack powering real-time ArUco robot localization, in-field weed detection, and food-surface E. coli sensing."
+    }
+  ],
   "sponsors": [
     {
       "name": "South Dakota Soybean Research & Promotion Council",
