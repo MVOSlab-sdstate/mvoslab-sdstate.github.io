@@ -239,6 +239,7 @@ export default function News() {
   const outreachActivities = newsContent.outreachActivities || [];
 
   const [tab, setTab] = useState("publications");
+  const [videoStart, setVideoStart] = useState({});
 
   const publications = [];
   const conferences = [];
@@ -780,33 +781,140 @@ export default function News() {
 
           {/* Media Coverage Tab */}
           {tab === "media" && (
-            <div>
-              <h2 className="text-2xl font-bold text-[#0c2340] mb-3">
-                Media Coverage
-              </h2>
-              <p className="text-[#475569] mb-6 max-w-3xl">
-                {mediaCoverage.description}
-              </p>
-              <ul className="flex flex-col gap-4 max-w-3xl">
-                {mediaCoverage.articles.map((article, idx) => (
-                  <li
-                    key={idx}
-                    className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-5 flex flex-col md:flex-row md:items-center justify-between gap-2 border-l-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
-                  >
-                    <a
-                      href={article.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#0c2340] hover:text-[#0033a0] font-semibold text-base"
+            <div className="space-y-10">
+              <div>
+                <h2 className="text-2xl font-bold text-[#0c2340] mb-3">
+                  Media Coverage
+                </h2>
+                <p className="text-[#475569] max-w-3xl">
+                  {mediaCoverage.description}
+                </p>
+              </div>
+
+              {mediaCoverage.videos && mediaCoverage.videos.length > 0 && (
+                <div className="space-y-6">
+                  <h3 className="text-xs font-bold text-[#003087] uppercase tracking-wider">
+                    Featured Video Spotlights
+                  </h3>
+                  {mediaCoverage.videos.map((video, idx) => {
+                    const activeStart = videoStart[video.youtubeId];
+                    const embedSrc = activeStart
+                      ? `https://www.youtube.com/embed/${video.youtubeId}?start=${activeStart.seconds}&autoplay=1&rel=0`
+                      : `https://www.youtube.com/embed/${video.youtubeId}?rel=0`;
+                    return (
+                      <article
+                        key={video.youtubeId || idx}
+                        className="bg-white rounded-2xl shadow-lg border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 overflow-hidden"
+                      >
+                        <div className="grid grid-cols-1 lg:grid-cols-12">
+                          <div className="lg:col-span-6 bg-[#0c2340]">
+                            <div className="relative w-full aspect-video">
+                              <iframe
+                                key={
+                                  activeStart
+                                    ? `${video.youtubeId}-${activeStart.seconds}-${activeStart.tick}`
+                                    : video.youtubeId
+                                }
+                                src={embedSrc}
+                                title={video.title}
+                                className="absolute inset-0 w-full h-full"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                              />
+                            </div>
+                          </div>
+                          <div className="lg:col-span-6 p-6 md:p-7 flex flex-col justify-between">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2 mb-3">
+                                <span className="px-3 py-1 rounded-full bg-[#0c2340] text-[#ffd100] text-xs font-bold uppercase tracking-wider">
+                                  {video.source}
+                                </span>
+                                {video.date && (
+                                  <span className="text-xs font-semibold text-[#64748b]">
+                                    {video.date}
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="text-xl font-bold text-[#0c2340] leading-snug mb-3">
+                                {video.title}
+                              </h4>
+                              <p className="text-sm text-[#475569] leading-relaxed mb-4">
+                                {video.summary}
+                              </p>
+                              {video.highlights && video.highlights.length > 0 && (
+                                <div className="space-y-2 mb-5">
+                                  <p className="text-xs font-bold uppercase tracking-wider text-[#003087]">
+                                    Key Moments (click to jump)
+                                  </p>
+                                  <div className="flex flex-col gap-2">
+                                    {video.highlights.map((hl, hIdx) => (
+                                      <button
+                                        key={hIdx}
+                                        type="button"
+                                        onClick={() =>
+                                          setVideoStart((prev) => ({
+                                            ...prev,
+                                            [video.youtubeId]: {
+                                              seconds: hl.seconds,
+                                              tick: Date.now(),
+                                            },
+                                          }))
+                                        }
+                                        className="text-left flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#f8fafc] hover:bg-[#dde4f2] border border-[#dde4f2] transition-colors text-xs sm:text-sm text-[#0c2340]"
+                                      >
+                                        <span className="px-2 py-0.5 rounded bg-[#0033a0] text-white font-mono text-xs font-semibold shrink-0">
+                                          {hl.label}
+                                        </span>
+                                        <span>{hl.description}</span>
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                            <div className="pt-3 border-t border-[#e2e8f0]">
+                              <a
+                                href={video.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center px-4 py-2 rounded-lg bg-[#0033a0] text-white text-xs sm:text-sm font-semibold hover:bg-[#003087] transition-colors"
+                              >
+                                Watch on YouTube &rarr;
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div>
+                <h3 className="text-xs font-bold text-[#003087] uppercase tracking-wider mb-4">
+                  Press &amp; Articles
+                </h3>
+                <ul className="flex flex-col gap-4 max-w-3xl">
+                  {mediaCoverage.articles.map((article, idx) => (
+                    <li
+                      key={idx}
+                      className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-5 flex flex-col md:flex-row md:items-center justify-between gap-2 border-l-4 border-[#0033a0] ring-1 ring-[#0033a0]/10"
                     >
-                      {article.title}
-                    </a>
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#dde4f2] text-[#003087] shrink-0 w-fit">
-                      {article.source}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                      <a
+                        href={article.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0c2340] hover:text-[#0033a0] font-semibold text-base"
+                      >
+                        {article.title}
+                      </a>
+                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#dde4f2] text-[#003087] shrink-0 w-fit">
+                        {article.source}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )}
 
