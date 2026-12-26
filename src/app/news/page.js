@@ -813,8 +813,8 @@ export default function News() {
                         className="bg-white rounded-2xl shadow-lg border-t-4 border-[#0033a0] ring-1 ring-[#0033a0]/10 overflow-hidden"
                       >
                         <div className="grid grid-cols-1 lg:grid-cols-12">
-                          <div className="lg:col-span-6 bg-[#0c2340]">
-                            <div className="relative w-full aspect-video">
+                          <div className="lg:col-span-6 bg-black">
+                            <div className="relative w-full aspect-video lg:aspect-auto lg:h-full min-h-[260px]">
                               <iframe
                                 key={
                                   activeStart
