@@ -396,7 +396,7 @@ export default function PI() {
                         href="/news"
                         className="inline-flex items-center px-4 py-2 rounded-lg bg-[#0033a0] text-white text-xs sm:text-sm font-semibold hover:bg-[#003087] transition-colors"
                       >
-                        Full Searchable Archive &amp; BibTeX &rarr;
+                        MVOS Lab Archive &amp; BibTeX &rarr;
                       </Link>
                     </div>
 
