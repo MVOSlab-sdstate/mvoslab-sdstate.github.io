@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import piContent from "../../data/pi-content.json";
@@ -25,6 +25,25 @@ const TABS = [
 export default function PI() {
   const { hero, profile } = piContent;
   const [activeTab, setActiveTab] = useState("about");
+  const tabRefs = useRef([]);
+
+  const handleTabKeyDown = (e, index) => {
+    let nextIndex = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (index + 1) % TABS.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + TABS.length) % TABS.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = TABS.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setActiveTab(TABS[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <main className="min-h-screen bg-[#0c2340]">
@@ -198,15 +217,22 @@ export default function PI() {
                 role="tablist"
                 aria-label="Principal Investigator profile sections"
               >
-                {TABS.map((t) => {
+                {TABS.map((t, index) => {
                   const active = activeTab === t.id;
                   return (
                     <button
                       key={t.id}
+                      id={`pi-tab-${t.id}`}
+                      ref={(el) => {
+                        tabRefs.current[index] = el;
+                      }}
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      aria-controls={`pi-panel-${t.id}`}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => setActiveTab(t.id)}
+                      onKeyDown={(e) => handleTabKeyDown(e, index)}
                       className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors ${
                         active
                           ? "bg-[#0033a0] text-white shadow-sm"
@@ -221,7 +247,12 @@ export default function PI() {
 
               {/* TAB 1: ABOUT */}
               {activeTab === "about" && (
-                <div className="space-y-6">
+                <div
+                  id="pi-panel-about"
+                  role="tabpanel"
+                  aria-labelledby="pi-tab-about"
+                  className="space-y-6"
+                >
                   {/* Bio Card */}
                   <div className="bg-white rounded-2xl shadow-md ring-1 ring-[#0033a0]/10 p-6 md:p-8 border-t-4 border-[#0033a0]">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0033a0] mb-3">
@@ -345,7 +376,12 @@ export default function PI() {
 
               {/* TAB 2: PUBLICATIONS */}
               {activeTab === "publications" && (
-                <div className="space-y-6">
+                <div
+                  id="pi-panel-publications"
+                  role="tabpanel"
+                  aria-labelledby="pi-tab-publications"
+                  className="space-y-6"
+                >
                   <div className="bg-white rounded-2xl shadow-md ring-1 ring-[#0033a0]/10 p-6 md:p-8 border-t-4 border-[#0033a0]">
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
                       <div>
@@ -390,7 +426,12 @@ export default function PI() {
 
               {/* TAB 3: PROFESSIONAL ACTIVITIES */}
               {activeTab === "activities" && (
-                <div className="space-y-6">
+                <div
+                  id="pi-panel-activities"
+                  role="tabpanel"
+                  aria-labelledby="pi-tab-activities"
+                  className="space-y-6"
+                >
                   {/* Editorial & Conference Leadership */}
                   <div className="bg-white rounded-2xl shadow-md ring-1 ring-[#0033a0]/10 p-6 md:p-7 border-t-4 border-[#0033a0]">
                     <div className="flex items-center gap-2 mb-4">
