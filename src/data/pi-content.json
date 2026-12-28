@@ -103,6 +103,11 @@
         "icon": "/images/researchgate.jpg"
       },
       {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/pappu-yadav-91517b47",
+        "icon": "/images/linkedin-logo.svg"
+      },
+      {
         "name": "GitHub (MVOS Lab)",
         "url": "https://github.com/MVOSlab-sdstate",
         "icon": "/images/github-logo.png"
